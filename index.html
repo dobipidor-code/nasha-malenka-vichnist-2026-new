@@ -2,49 +2,20 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#160d1c">
 <title>Наша маленька вічність ❤️</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- color:#fff;
- background:
- radial-gradient(ellipse at 20% 15%,#59304e 0%,transparent 45%),
- radial-gradient(ellipse at 85% 75%,#442746 0%,transparent 45%),
- linear-gradient(145deg,#100b18,#211326,#160d1c);
- overflow-x:hidden
-}
+body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:white;background:radial-gradient(ellipse at 20% 15%,#59304e 0%,transparent 45%),radial-gradient(ellipse at 85% 75%,#442746 0%,transparent 45%),linear-gradient(145deg,#100b18,#211326,#160d1c);overflow-x:hidden}
 button,input{font:inherit}
-button{
- border:0;border-radius:16px;padding:15px 22px;
- color:white;background:linear-gradient(135deg,#d982ae,#a94f86);
- font-weight:700;cursor:pointer;
- box-shadow:0 8px 25px #0003
-}
+button{border:0;border-radius:16px;padding:15px 22px;color:white;background:linear-gradient(135deg,#d982ae,#a94f86);font-weight:700;cursor:pointer;box-shadow:0 8px 25px #0003}
 button:disabled{opacity:.5}
-input{
- width:100%;padding:16px;border-radius:14px;
- border:1px solid #ffffff30;background:#ffffff12;
- color:white;text-align:center;font-size:22px;letter-spacing:5px;
- outline:none
-}
+input{width:100%;padding:16px;border-radius:14px;border:1px solid #ffffff30;background:#ffffff12;color:white;text-align:center;font-size:22px;letter-spacing:5px;outline:none}
 input::placeholder{color:#c5a9bc;font-size:15px;letter-spacing:1px}
-.screen{
- min-height:100vh;display:none;align-items:center;
- justify-content:center;padding:25px 18px;
- text-align:center
-}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:25px 18px;text-align:center}
 .screen.active{display:flex}
-.panel{
- width:min(100%,460px);padding:30px 23px;
- border:1px solid #ffffff20;border-radius:28px;
- background:#ffffff0c;backdrop-filter:blur(18px);
- box-shadow:0 20px 70px #0005
-}
+.panel{width:min(100%,460px);padding:30px 23px;border:1px solid #ffffff20;border-radius:28px;background:#ffffff0c;backdrop-filter:blur(18px);box-shadow:0 20px 70px #0005}
 h1{font-size:clamp(30px,8vw,43px);line-height:1.15;color:#f9d8e9}
 h2{color:#f7d5e7}
 p{color:#d9bfd0;line-height:1.6}
@@ -54,31 +25,20 @@ p{color:#d9bfd0;line-height:1.6}
 @keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
 #viewer{position:fixed;inset:0;background:#100b17;display:none;align-items:center;justify-content:center;overflow:hidden}
 #viewer.active{display:flex}
-#media{width:100%;height:100%;object-fit:contain}
-#caption{
- position:absolute;bottom:calc(25px + env(safe-area-inset-bottom));
- left:15px;right:15px;text-align:center;
- font-size:18px;color:#ffe5f1;text-shadow:0 2px 12px #000;
- pointer-events:none
-}
-#topbar{position:absolute;top:calc(15px + env(safe-area-inset-top));left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#media,#movie{width:100%;height:100%;object-fit:contain}
+#caption{position:absolute;bottom:calc(25px + env(safe-area-inset-bottom));left:15px;right:15px;text-align:center;font-size:18px;color:#ffe5f1;text-shadow:0 2px 12px #000;pointer-events:none}
+#topbar{position:absolute;top:calc(15px + env(safe-area-inset-top));left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2}
 .pill{padding:9px 13px;border-radius:30px;background:#0008;font-size:12px}
-#controls{position:absolute;bottom:calc(75px + env(safe-area-inset-bottom));left:15px;right:15px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#controls{position:absolute;bottom:calc(75px + env(safe-area-inset-bottom));left:15px;right:15px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;z-index:2}
 #controls button{padding:11px 15px;font-size:13px}
-#videoBox{
- position:fixed;right:12px;top:75px;width:125px;height:165px;
- display:none;border-radius:20px;overflow:hidden;border:2px solid #e7a6ca;
- background:#211326;z-index:5
-}
+#videoBox{position:fixed;right:12px;top:75px;width:125px;height:165px;display:none;border-radius:20px;overflow:hidden;border:2px solid #e7a6ca;background:#211326;z-index:5}
 #videoBox video{width:100%;height:100%;object-fit:cover}
 #status{font-size:13px;color:#e8bfd5;min-height:20px;margin-top:15px}
-#progress{position:absolute;top:0;left:0;width:100%;height:3px;background:#ffffff20}
+#progress{position:absolute;top:0;left:0;width:100%;height:3px;background:#ffffff20;z-index:3}
 #progress span{display:block;width:0;height:100%;background:#efa8ce}
 </style>
 </head>
-
 <body>
-
 <div class="heart" style="left:10%;font-size:25px">♥</div>
 <div class="heart" style="left:75%;font-size:35px;animation-delay:3s">♥</div>
 <div class="heart" style="left:45%;font-size:18px;animation-delay:6s">♥</div>
@@ -128,12 +88,12 @@ p{color:#d9bfd0;line-height:1.6}
   <div class="pill" id="counter">0 / 0</div>
  </div>
  <img id="media" alt="" style="display:none">
- <video id="movie" playsinline controls style="display:none;width:100%;height:100%;object-fit:contain"></video>
+ <video id="movie" playsinline controls style="display:none"></video>
  <div id="caption">Кожен спогад — частинка нас ❤️</div>
  <div id="controls">
   <button id="pause">ПАУЗА</button>
   <button id="sound">🔊 ЗВУК</button>
-  <button id="mic">🎙 МІКРОФОН</button>
+  <button id="mic">🎙 УВІМКНУТИ МІКРОФОН</button>
  </div>
 </div>
 
@@ -171,25 +131,26 @@ import Peer from "https://esm.sh/peerjs@1.5.4";
 import {ZipReader,HttpRangeReader,BlobWriter} from "https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.57/+esm";
 
 const ZIP_URL="https://github.com/dobipidor-code/nasha-malenka-vichnist-2026/releases/download/v1.0/memories.zip";
-
 const $=id=>document.getElementById(id);
 const screens=["home","waiting","loading","final","camera"];
+
 function screen(id){
  screens.forEach(s=>$(s).classList.toggle("active",s===id));
  $("viewer").classList.remove("active");
 }
 let peer=null,conn=null,room="",isHost=false,connected=false;
-let entries=[],index=0,timer=null,paused=false,started=false;
+let zipReader=null,entries=[],entryMap=new Map(),playlist=[];
+let index=0,timer=null,syncTimer=null,paused=false,started=false;
 let localAudio=null,localCamera=null,remotePeerId=null;
-let audioCall=null,videoCall=null,mediaBusy=false;
-let currentObjectURL=null,showGeneration=0;
+let audioCall=null,videoCall=null,currentObjectURL=null;
+let showGeneration=0,remaining=0,itemStartedAt=0,pendingItem=null;
 
 function status(t){$("status").textContent=t}
 function send(data){if(conn&&conn.open)conn.send(data)}
 function randomCode(){return String(Math.floor(100000+Math.random()*900000))}
 function shuffle(a){
  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
- return a
+ return a;
 }
 function mime(name){
  const ext=name.split(".").pop().toLowerCase();
@@ -201,21 +162,25 @@ function isGif(n){return /\.gif$/i.test(n)}
 
 async function loadArchive(){
  screen("loading");
- $("loadText").textContent="Знаходимо наші фотографії та відео...";
- $("loadBar").style.width="15%";
+ $("loadText").textContent="Підключаємо архів спогадів...";
+ $("loadBar").style.width="10%";
  try{
-  const reader=new ZipReader(new HttpRangeReader(ZIP_URL));
-  const all=await reader.getEntries();
-  const files=all.filter(e=>!e.directory&&(isImage(e.filename)||isVideo(e.filename)));
-  if(!files.length)throw new Error("В архиве не найдены фотографии или видео.");
-  $("loadText").textContent="Готуємо "+files.length+" спогадів...";
-  entries=shuffle(files);
-  await reader.close();
+  if(!zipReader){
+   // Важливо: reader не закриваємо, поки не прочитані всі файли.
+   zipReader=new ZipReader(new HttpRangeReader(ZIP_URL));
+  }
+  $("loadText").textContent="Читаємо список фотографій та відео...";
+  const all=await zipReader.getEntries();
+  entries=all.filter(e=>!e.directory&&(isImage(e.filename)||isVideo(e.filename)));
+  entryMap=new Map(entries.map(e=>[e.filename,e]));
+  if(!entries.length)throw new Error("У ZIP не знайдено фото або відео.");
+  $("loadText").textContent="Знайдено спогадів: "+entries.length;
   $("loadBar").style.width="100%";
   return true;
  }catch(e){
-  $("loadText").textContent="Не вдалося відкрити архів: "+e.message;
-  console.error(e);
+  $("loadText").textContent="Не вдалося прочитати архів: "+(e.message||e);
+  console.error("ZIP error:",e);
+  zipReader=null;
   return false;
  }
 }
@@ -230,12 +195,28 @@ function gifDuration(buffer){
  let total=0;
  for(let i=0;i<b.length-7;i++){
   if(b[i]===0x21&&b[i+1]===0xF9&&b[i+2]===0x04){
-   const delay=b[i+4]+(b[i+5]<<8);
-   total+=delay*10;
+   total+=(b[i+4]+(b[i+5]<<8))*10;
    i+=7;
   }
  }
  return Math.max(total,3000);
+}
+
+function setProgress(value){
+ $("progressBar").style.width=Math.max(0,Math.min(100,value))+"%";
+}
+
+function clearMedia(){
+ clearTimeout(timer);
+ $("movie").pause();
+ $("movie").removeAttribute("src");
+ $("movie").load();
+ $("movie").style.display="none";
+ $("media").style.display="none";
+ if(currentObjectURL){
+  URL.revokeObjectURL(currentObjectURL);
+  currentObjectURL=null;
+ }
 }
 
 async function playItem(nextIndex,fromRemote=false){
@@ -247,102 +228,225 @@ async function playItem(nextIndex,fromRemote=false){
  const entry=entries[index];
  $("counter").textContent=(index+1)+" / "+entries.length;
  $("caption").textContent="Кожен спогад — частинка нас ❤️";
- $("progressBar").style.width="0%";
- $("media").style.display="none";
- $("movie").style.display="none";
- $("movie").pause();
- if(currentObjectURL){URL.revokeObjectURL(currentObjectURL);currentObjectURL=null}
+ setProgress(0);
+ clearMedia();
  try{
   const blob=await entryBlob(entry);
   if(generation!==showGeneration)return;
   currentObjectURL=URL.createObjectURL(blob);
   if(isVideo(entry.filename)){
    const v=$("movie");
-   v.src=currentObjectURL;v.style.display="block";v.currentTime=0;
-   v.onended=()=>advance();
+   v.src=currentObjectURL;
+   v.style.display="block";
+   v.onended=()=>{if(isHost)advance()};
    v.onloadedmetadata=()=>{
     if(generation!==showGeneration)return;
+    if(!fromRemote)v.currentTime=0;
     v.play().catch(()=>{$("caption").textContent="Натисни ▶, щоб відтворити відео ❤️"});
    };
-   v.onplay=()=>{if(isHost&&!fromRemote)send({type:"play",index,time:0})};
    v.ontimeupdate=()=>{
-    if(v.duration) $("progressBar").style.width=(v.currentTime/v.duration*100)+"%";
+    if(v.duration){
+     setProgress(v.currentTime/v.duration*100);
+     if(isHost&&connected&&Math.floor(v.currentTime)%3===0){
+      send({type:"sync",index,time:v.currentTime});
+     }
+    }
    };
   }else{
    const img=$("media");
-   img.src=currentObjectURL;img.style.display="block";
+   img.src=currentObjectURL;
+   img.style.display="block";
    let duration=3000;
    if(isGif(entry.filename))duration=gifDuration(await blob.arrayBuffer());
-   const start=Date.now();
-   const tick=()=>{
-    if(generation!==showGeneration)return;
-    const elapsed=Date.now()-start;
-    $("progressBar").style.width=Math.min(100,elapsed/duration*100)+"%";
-    if(elapsed>=duration){advance();return}
-    timer=setTimeout(tick,100);
-   };
-   timer=setTimeout(tick,100);
-   if(isHost&&!fromRemote)send({type:"show",index,duration});
+   if(generation!==showGeneration)return;
+   remaining=duration;
+   itemStartedAt=Date.now();
+   runImageTimer(generation);
+   if(isHost&&!fromRemote)send({type:"item",index,filename:entry.filename,duration});
   }
- }catch(e){console.error(e);advance()}
+  if(isHost&&!fromRemote&&isVideo(entry.filename)){
+   send({type:"item",index,filename:entry.filename,duration:0});
+  }
+ }catch(e){
+  console.error("Media error:",entry.filename,e);
+  if(isHost)advance();
+ }
+}
+
+function runImageTimer(generation){
+ clearTimeout(timer);
+ if(paused)return;
+ const tick=()=>{
+  if(generation!==showGeneration||paused)return;
+  const elapsed=Date.now()-itemStartedAt;
+  const left=Math.max(0,remaining-elapsed);
+  setProgress((1-left/remaining)*100);
+  if(left<=0){
+   if(isHost)advance();
+   return;
+  }
+  timer=setTimeout(tick,100);
+ };
+ timer=setTimeout(tick,100);
 }
 
 function advance(){
- if(!entries.length)return;
+ if(!isHost||!entries.length)return;
  playItem(index+1);
 }
+
 function startShow(){
  if(started)return;
  started=true;
  $("viewer").classList.add("active");
  $("viewer").style.display="flex";
  playItem(0);
+ startSync();
 }
+
+function startSync(){
+ clearInterval(syncTimer);
+ if(!isHost)return;
+ syncTimer=setInterval(()=>{
+  if(!$("movie").paused&&$("movie").duration){
+   send({type:"sync",index,time:$("movie").currentTime});
+  }
+ },2000);
+}
+
 function stopShow(){
- clearTimeout(timer);showGeneration++;
- $("movie").pause();
+ clearTimeout(timer);
+ clearInterval(syncTimer);
+ showGeneration++;
+ clearMedia();
  $("viewer").classList.remove("active");
  $("viewer").style.display="none";
  started=false;
 }
+
+function setupPeerCalls(){
+ if(!peer)return;
+ peer.on("call",call=>{
+  // Вхідний дзвінок приймається без автоматичного запиту дозволу.
+  const stream=call.metadata?.kind==="video"?localCamera:localAudio;
+  call.answer(stream||undefined);
+  call.on("stream",s=>{
+   if(call.metadata?.kind==="video"){
+    $("remoteVideo").srcObject=s;
+    $("videoBox").style.display="block";
+   }else{
+    $("remoteAudio").srcObject=s;
+    $("remoteAudio").play().catch(()=>{});
+   }
+  });
+ });
+}
+
+function callRemote(kind,stream){
+ if(!peer||!remotePeerId||!stream)return;
+ const call=peer.call(remotePeerId,stream,{metadata:{kind}});
+ call.on("stream",s=>{
+  if(kind==="video"){
+   $("remoteVideo").srcObject=s;
+   $("videoBox").style.display="block";
+  }else{
+   $("remoteAudio").srcObject=s;
+   $("remoteAudio").play().catch(()=>{});
+  }
+ });
+ call.on("error",console.warn);
+ if(kind==="audio")audioCall=call;
+ else videoCall=call;
+}
+
 function connectRoom(){
  if(conn)conn.close();
  conn=peer.connect("vichnist-"+room,{reliable:true});
  conn.on("open",()=>{
-  connected=true;remotePeerId="vichnist-"+room;
+  connected=true;
+  remotePeerId="vichnist-"+room;
   $("connection").textContent="❤️ Ви підключилися до кімнати!";
   send({type:"hello"});
-  setupAudio().catch(console.warn);
  });
  conn.on("data",handleMessage);
- conn.on("close",()=>{$("connection").textContent="З'єднання перервано";connected=false});
+ conn.on("close",()=>{
+  connected=false;
+  $("connection").textContent="З'єднання перервано";
+ });
  conn.on("error",e=>console.error(e));
 }
-function handleMessage(data){
+
+async function handleMessage(data){
  if(!data||!data.type)return;
+
  if(data.type==="hello"){
   connected=true;
   $("connection").textContent="❤️ Ліза підключилася!";
-  setupAudio().catch(console.warn);
+  if(isHost&&playlist.length)send({type:"playlist",files:playlist});
+  if(isHost&&started)send({type:"item",index,filename:entries[index]?.filename});
  }
- if(data.type==="show"&&!isHost)playItem(data.index,true);
- if(data.type==="play"&&!isHost){
-  playItem(data.index,true);
-  $("movie").addEventListener("loadedmetadata",()=>{
-   $("movie").currentTime=data.time||0;
-  },{once:true});
+
+ if(data.type==="playlist"&&!isHost){
+  playlist=data.files||[];
+  const ok=await loadArchive();
+  if(!ok)return;
+  if(pendingItem){
+   const p=pendingItem;
+   pendingItem=null;
+   await playRemoteItem(p);
+  }
  }
- if(data.type==="pause"){$("movie").pause();paused=true}
- if(data.type==="resume"){$("movie").play().catch(()=>{});paused=false}
- if(data.type==="seek"&&!isHost){$("movie").currentTime=data.time||0}
- if(data.type==="mic-status")$("viewStatus").textContent=data.enabled?"🎙 МІКРОФОН УВІМКНЕНО":"❤️ НАША ІСТОРІЯ";
+
+ if(data.type==="item"&&!isHost){
+  if(!entries.length){pendingItem=data;return}
+  await playRemoteItem(data);
+ }
+
+ if(data.type==="sync"&&!isHost){
+  const v=$("movie");
+  if(v.style.display!=="none"&&Number.isFinite(data.time)&&Math.abs(v.currentTime-data.time)>1.2){
+   try{v.currentTime=data.time}catch(e){}
+  }
+ }
+
+ if(data.type==="pause"){
+  paused=true;
+  clearTimeout(timer);
+  $("movie").pause();
+ }
+ if(data.type==="resume"){
+  paused=false;
+  if($("movie").style.display!=="none")$("movie").play().catch(()=>{});
+  else{
+   itemStartedAt=Date.now();
+   runImageTimer(showGeneration);
+  }
+ }
+ if(data.type==="mic-status"){
+  $("viewStatus").textContent=data.enabled?"🎙 МІКРОФОН УВІМКНЕНО":"❤️ НАША ІСТОРІЯ";
+ }
  if(data.type==="camera-ready")$("viewStatus").textContent="❤️ ВИ РАЗОМ";
+ if(data.type==="finish")screen("final");
  if(data.type==="stop")stopShow();
 }
 
+async function playRemoteItem(data){
+ if(!entryMap.has(data.filename)){
+  $("caption").textContent="Цей файл не знайдено в архіві.";
+  return;
+ }
+ const ordered=playlist.length?playlist:entries.map(e=>e.filename);
+ const orderedEntries=ordered.map(n=>entryMap.get(n)).filter(Boolean);
+ if(orderedEntries.length)entries=orderedEntries;
+ const target=entries.findIndex(e=>e.filename===data.filename);
+ if(target>=0)await playItem(target,true);
+}
+
 $("create").onclick=()=>{
- room=randomCode();isHost=true;
+ room=randomCode();
+ isHost=true;
  peer=new Peer("vichnist-"+room);
+ setupPeerCalls();
  peer.on("open",()=>{
   $("codeDisplay").textContent=room;
   screen("waiting");
@@ -350,58 +454,60 @@ $("create").onclick=()=>{
  peer.on("connection",c=>{
   conn=c;
   c.on("open",()=>{
-   connected=true;remotePeerId=c.peer;
+   connected=true;
+   remotePeerId=c.peer;
    $("connection").textContent="❤️ Ліза приєдналася!";
    c.send({type:"hello"});
-   setupAudio().catch(console.warn);
   });
   c.on("data",handleMessage);
-  c.on("close",()=>{connected=false;$("connection").textContent="З'єднання перервано"});
+  c.on("close",()=>{
+   connected=false;
+   $("connection").textContent="З'єднання перервано";
+  });
  });
- peer.on("error",e=>{status("Помилка: "+e.type);console.error(e)});
+ peer.on("error",e=>{
+  status("Помилка з'єднання: "+e.type);
+  console.error(e);
+ });
 };
 
 $("join").onclick=()=>{
  room=$("roomCode").value.trim();
- if(!/^\d{6}$/.test(room)){status("Введи шестизначний код кімнати");return}
- isHost=false;peer=new Peer();
- peer.on("open",()=>{connectRoom();screen("waiting")});
+ if(!/^\d{6}$/.test(room)){
+  status("Введи шестизначний код кімнати");
+  return;
+ }
+ isHost=false;
+ peer=new Peer();
+ setupPeerCalls();
+ peer.on("open",()=>{
+  connectRoom();
+  screen("waiting");
+ });
  peer.on("error",e=>status("Не вдалося підключитися: "+e.type));
 };
 
 $("copyCode").onclick=async()=>{
- try{await navigator.clipboard.writeText(room);$("copyCode").textContent="СКОПІЙОВАНО ❤️"}
- catch(e){$("copyCode").textContent=room}
+ try{
+  await navigator.clipboard.writeText(room);
+  $("copyCode").textContent="СКОПІЙОВАНО ❤️";
+ }catch(e){
+  $("copyCode").textContent=room;
+ }
 };
 
 $("startSolo").onclick=async()=>{
- if(!isHost){status("Перегляд запускає власник кімнати");return}
- const ok=await loadArchive();
- if(ok)startShow();
-};
-
-async function setupAudio(){
- if(!navigator.mediaDevices?.getUserMedia)return;
- if(localAudio)return;
- try{
-  localAudio=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
-  $("mic").textContent="🎙 МІКРОФОН УВІМКНЕНО";
-  if(remotePeerId&&peer){
-   audioCall=peer.call(remotePeerId,localAudio);
-   audioCall.on("stream",s=>{$("remoteAudio").srcObject=s});
-  }
-  send({type:"mic-status",enabled:true});
- }catch(e){
-  $("mic").textContent="🎙 УВІМКНУТИ МІКРОФОН";
-  $("cameraStatus").textContent="Мікрофон не дозволено або недоступний.";
-  console.warn(e);
+ if(!isHost){
+  status("Перегляд запускає власник кімнати");
+  return;
  }
-}
-peerSetupIncoming();
-function peerSetupIncoming(){
- // Incoming audio/video calls are answered with the appropriate local stream.
- // If the user has not granted access, the call is rejected by leaving it unanswered.
-}
+ const ok=await loadArchive();
+ if(!ok)return;
+ playlist=shuffle(entries.map(e=>e.filename));
+ entries=playlist.map(n=>entryMap.get(n)).filter(Boolean);
+ if(connected)send({type:"playlist",files:playlist});
+ startShow();
+};
 
 $("mic").onclick=async()=>{
  if(localAudio){
@@ -409,23 +515,45 @@ $("mic").onclick=async()=>{
   track.enabled=!track.enabled;
   $("mic").textContent=track.enabled?"🎙 МІКРОФОН УВІМКНЕНО":"🔇 МІКРОФОН ВИМКНЕНО";
   send({type:"mic-status",enabled:track.enabled});
- }else await setupAudio();
+  return;
+ }
+ try{
+  localAudio=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+  $("mic").textContent="🎙 МІКРОФОН УВІМКНЕНО";
+  callRemote("audio",localAudio);
+  send({type:"mic-status",enabled:true});
+ }catch(e){
+  $("mic").textContent="🎙 ДОЗВОЛИТИ МІКРОФОН";
+  alert("Не вдалося отримати доступ до мікрофона. Перевір дозвіл Safari.");
+  console.warn(e);
+ }
 };
 
 $("pause").onclick=()=>{
  if(paused){
-  paused=false;$("pause").textContent="ПАУЗА";
-  $("movie").play().catch(()=>{});
+  paused=false;
+  $("pause").textContent="ПАУЗА";
+  if($("movie").style.display!=="none")$("movie").play().catch(()=>{});
+  else{
+   itemStartedAt=Date.now();
+   runImageTimer(showGeneration);
+  }
   send({type:"resume"});
  }else{
-  paused=true;$("pause").textContent="ПРОДОВЖИТИ";
-  $("movie").pause();clearTimeout(timer);
+  if($("movie").style.display==="none"&&remaining){
+   remaining=Math.max(0,remaining-(Date.now()-itemStartedAt));
+  }
+  paused=true;
+  $("pause").textContent="ПРОДОВЖИТИ";
+  $("movie").pause();
+  clearTimeout(timer);
   send({type:"pause"});
  }
 };
 
 $("sound").onclick=()=>{
- const v=$("movie");v.muted=!v.muted;
+ const v=$("movie");
+ v.muted=!v.muted;
  $("sound").textContent=v.muted?"🔇 БЕЗ ЗВУКУ":"🔊 ЗВУК";
 };
 
@@ -435,17 +563,11 @@ $("skipCamera").onclick=()=>screen("home");
 
 $("enableCamera").onclick=async()=>{
  try{
-  localCamera=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  localCamera=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
   $("cameraStatus").textContent="Камеру дозволено ❤️";
   $("remoteVideo").srcObject=localCamera;
   $("videoBox").style.display="block";
-  if(remotePeerId&&peer){
-   videoCall=peer.call(remotePeerId,localCamera);
-   videoCall.on("stream",s=>{
-    $("remoteVideo").srcObject=s;
-    $("videoBox").style.display="block";
-   });
-  }
+  callRemote("video",localCamera);
   send({type:"camera-ready"});
  }catch(e){
   $("cameraStatus").textContent="Доступ до камери не надано. Можна продовжити без неї.";
