@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -51,6 +52,63 @@ p{color:#ead0df;line-height:1.6}
 #zipStatus,#connection{font-size:13px;color:#ffd2e5;margin-top:14px;overflow-wrap:anywhere}
 .heartline{color:#f5a9cb;letter-spacing:8px}
 #waitingCode{font-size:46px;letter-spacing:8px;color:#ffd5e8;font-weight:900;margin:16px 0}
+
+/* ЕКРАН ПРИВІТАННЯ */
+#greeting{
+ display:none;position:fixed;inset:0;z-index:15;
+ overflow-y:auto;padding:calc(22px + env(safe-area-inset-top)) 15px calc(25px + env(safe-area-inset-bottom));
+ background:
+ radial-gradient(ellipse at 50% 0%,#a95e82a8,transparent 55%),
+ radial-gradient(ellipse at 0% 90%,#612d53a0,transparent 55%),
+ linear-gradient(155deg,#211321,#100914 85%);
+}
+#greeting.active{display:block}
+.greeting-card{
+ width:min(100%,700px);margin:0 auto;padding:30px 23px;
+ border:1px solid #ffffff30;border-radius:28px;
+ background:linear-gradient(145deg,#ffffff18,#ffffff09);
+ box-shadow:0 25px 80px #0008;
+ backdrop-filter:blur(20px);
+}
+.greeting-top{text-align:center;margin-bottom:25px}
+.greeting-top .big-heart{
+ font-size:58px;display:block;
+ filter:drop-shadow(0 0 22px #ff8fc4);
+ animation:heartBeat 1.8s infinite;
+}
+@keyframes heartBeat{
+ 0%,100%{transform:scale(1)}
+ 10%,30%{transform:scale(1.12)}
+ 20%,40%{transform:scale(1)}
+}
+.greeting-top h1{margin:15px 0 8px}
+.greeting-top p{color:#f5c5dc}
+#greetingText{
+ color:#f8e4ed;font-size:16px;line-height:1.9;
+ white-space:normal;
+}
+#greetingText p{margin:0 0 19px;color:#f3dce7}
+#greetingText .highlight{
+ color:#ffd0e4;font-weight:750;
+ text-shadow:0 0 15px #ff8fbd55;
+}
+.greeting-end{
+ text-align:center;margin-top:28px;padding-top:24px;
+ border-top:1px solid #ffffff25;
+}
+.greeting-end .signature{
+ color:#ffd3e5;font-size:23px;font-weight:850;
+ line-height:1.5;
+}
+#greetingStart{
+ width:100%;margin-top:22px;padding:17px;
+ font-size:14px;letter-spacing:.3px;
+ background:linear-gradient(135deg,#ffd6e7,#d779a6);
+ color:#492037;
+}
+.greeting-note{font-size:12px;color:#cdaabe;margin-top:12px}
+
+/* ПЕРЕГЛЯД */
 #viewer{
  display:none;position:fixed;inset:0;
  background:radial-gradient(ellipse at center,#2c1b2b,#09070c 80%);
@@ -123,6 +181,7 @@ p{color:#ead0df;line-height:1.6}
 </style>
 </head>
 <body>
+
 <section class="screen active" id="home">
  <div class="panel">
   <div class="logo">❤️</div>
@@ -143,6 +202,7 @@ p{color:#ead0df;line-height:1.6}
   </div>
  </div>
 </section>
+
 <section class="screen" id="waiting">
  <div class="panel">
   <div class="logo">💗</div>
@@ -157,6 +217,7 @@ p{color:#ead0df;line-height:1.6}
   <div id="connection">Створюємо кімнату...</div>
  </div>
 </section>
+
 <section class="screen" id="loading">
  <div class="panel">
   <div class="logo">💞</div>
@@ -164,6 +225,71 @@ p{color:#ead0df;line-height:1.6}
   <p id="loadingText">Читаємо архів...</p>
  </div>
 </section>
+
+<!-- РОМАНТИЧНЕ ПРИВІТАННЯ -->
+<div id="greeting">
+ <div class="greeting-card">
+  <div class="greeting-top">
+   <span class="big-heart">❤️</span>
+   <div class="heartline">♡ ♥ ♡</div>
+   <h1>Моя Кицюня,<br>з Новим роком! 🎄</h1>
+   <p>Цей вечір я хочу почати з найважливішого...</p>
+  </div>
+
+  <div id="greetingText">
+   <p>Моя найсолодша дівчинко, моя Кицю, моє маленьке чудо… ❤️</p>
+
+   <p>Я навіть не знаю, як правильно почати, бо коли справа стосується тебе, у мене завжди всередині набагато більше почуттів, ніж можна вмістити в якісь речення. Але сьогодні я хочу спробувати. Хочу, щоб ти просто читала й усміхалася. Щоб відчувала кожне моє слово й хоча б на мить побачила себе моїми очима.</p>
+
+   <p>Я дуже щасливий, що ти є в моєму житті. І це не просто красиві слова для новорічного привітання. Ти справді стала для мене людиною, про яку я думаю протягом дня, яку хочеться обіймати, якій хочеться розповідати всякі дурниці, надсилати смішні речі, ділитися найменшими подробицями й говорити навіть тоді, коли начебто вже немає про що говорити.</p>
+
+   <p>Мені подобається, коли ти пишеш мені. Подобається чекати на твої повідомлення. Подобається чути твій голос. Іноді достатньо одного твого «привітик», щоб у мене на обличчі з'явилася усмішка. А коли ти смієшся… Кицю, я б, мабуть, міг слухати це нескінченно. Твій сміх для мене окремий вид щастя.</p>
+
+   <p>Я хочу, щоб ти ніколи не сумнівалася в тому, наскільки ти для мене важлива. Ти не якась випадкова людина, яка просто опинилася поруч. Ти та, з ким хочеться створювати спогади, планувати майбутнє, переживати різні моменти й проходити крізь звичайні дні. Бо навіть найпростіший день стає особливим, коли в ньому є ти.</p>
+
+   <p>А тепер давай трохи поговоримо про те, яка ж ти в мене неймовірна… Бо, чесно кажучи, іноді я дивлюся на тебе й думаю: ну як можна бути настільки красивою? ❤️ Мені подобається твоє обличчя, твої очі, твої губи, твоє волосся, твоя усмішка. Подобається, як ти виглядаєш, як дивишся, як поводишся, як можеш одним поглядом змусити мене забути, що я взагалі збирався сказати.</p>
+
+   <p>І я не перебільшую: ти мене шалено приваблюєш. Не просто «гарна дівчина», на яку приємно подивитися. Ти саме та дівчина, від якої в мене можуть бути метелики в животі й абсолютно неслухняні думки одночасно. 😏</p>
+
+   <p>Мені достатньо уявити твою усмішку, почути твій голос або згадати, як ти на мене дивишся, і все… Мій мозок уже вирішив, що всі справи можуть трохи почекати. Ти навіть не уявляєш, наскільки сильно вмієш діяти на мене. Іноді ти просто мила, ніжна Кицюня, а іноді я дивлюся на тебе й думаю: «От же ж яка спокуслива дівчинка мені дісталася…» ❤️‍🔥</p>
+
+   <p>Мені хочеться цілувати тебе. Довго. Ніжно. А іноді так, щоб ти забула, про що щойно говорила. Хочеться обіймати тебе за талію, притягувати ближче до себе, цілувати в щічки, у чоло, у губи й не поспішати нікуди. Хочеться бачити твою реакцію, коли я шепочу тобі щось приємне на вушко. І так, я точно не обіцяв би поводитися абсолютно невинно, коли поруч така красуня. 😘</p>
+
+   <p>Ти вмієш зводити мене з розуму навіть на відстані. Це взагалі законно? Просто сидиш десь там, займаєшся своїми справами, можливо, навіть не підозрюєш, що я в цей момент думаю про тебе й усміхаюся, як закоханий дурник. А іноді думаю зовсім не про невинні речі. Але це вже наша маленька таємниця. 🙈❤️</p>
+
+   <p>І знаєш, що мені особливо подобається? Що я хочу не тільки красивих романтичних моментів із тобою. Я хочу й звичайного життя. Хочу сміятися з тобою через якусь нісенітницю. Хочу бачити тебе сонною, скуйовдженою, без настрою, щасливою, сердитою, смішною. Хочу обіймати тебе, коли тобі сумно, підтримувати, коли щось не виходить, і радіти разом із тобою, коли трапляється щось хороше.</p>
+
+   <p>Я хочу пам'ятати наші розмови, наші жарти, наші милі звертання, моменти, коли ми дуріємо, і ті хвилини, коли просто хочеться побути разом. Навіть маленькі речі з часом стають такими дорогими. Бо справа не в тому, наскільки грандіозним був момент. Справа в тому, що він був із тобою.</p>
+
+   <p>Мені подобається називати тебе Кицюнею. Подобається бути твоїм Котіком. Подобається наша маленька мова, наші звички й усе те, що зрозуміло тільки нам. Я хочу, щоб у нас було ще більше таких моментів. Щоб через роки ми могли згадувати їх і посміхатися: «Пам'ятаєш, як це було?»</p>
+
+   <p>Я не хочу обіцяти тобі казку, у якій ніколи не буває складних днів. Я хочу дещо справжніше. Хочу бути людиною, яка не зникає, коли стає непросто. Хочу чути тебе, розуміти, поважати твої почуття й показувати не тільки словами, а й вчинками, що ти для мене важлива.</p>
+
+   <p>У новому році я бажаю тобі якомога більше приводів усміхатися. Нехай у тебе виходить усе, чого ти прагнеш. Нехай поруч будуть тепло, спокій, любов і люди, які цінують тебе. Нехай буде менше приводів хвилюватися й більше моментів, коли ти відчуваєш себе найщасливішою дівчинкою у світі.</p>
+
+   <p>А я дуже хочу бути одним із тих приводів, через які ти усміхаєшся. Хочу дарувати тобі приємні емоції, несподівані сюрпризи, ніжність, поцілунки й відчуття, що тебе дуже-дуже сильно люблять. Хочу, щоб ти почувалася бажаною, красивою, особливою і найріднішою.</p>
+
+   <p>І ще одне, моя Кицю. Будь ласка, ніколи не думай, що тобі потрібно бути ідеальною, щоб я тебе любив. Мені не потрібна якась вигадана ідеальна дівчина. Мені потрібна ти. Справжня. З твоїм характером, настроєм, усмішкою, маленькими примхами й усіма тими рисами, через які ти саме ти.</p>
+
+   <p>Я хочу ще багато разів зустрічати з тобою Новий рік. Хочу, щоб попереду в нас були нові фотографії, відео, жарти, обійми, поцілунки, подорожі й історії, які ми будемо згадувати тільки удвох. Хочу, щоб наша маленька вічність не закінчувалася на цьому екрані. Щоб вона продовжувалася в кожному нашому дні.</p>
+
+   <p>І якщо зараз ти читаєш це з усмішкою, то знай: десь по той бік екрана є людина, яка дуже хоче побачити цю усмішку наживо, притягнути тебе до себе й поцілувати. І, можливо, не один раз. Хоча ні, кого я обманюю… Одним поцілунком я точно не обмежуся. 😏💋</p>
+
+   <p>Дякую тобі за те, що ти є. За кожну розмову, за кожну усмішку, за кожен спільний момент і за те особливе відчуття, яке з'являється в мене, коли я думаю про нас.</p>
+
+   <p>Я дуже сильно тебе люблю, моя Кицюня. Ти неймовірно дорога мені. І я хочу, щоб цей новий рік став для нас ще однією красивою сторінкою нашої історії. Не ідеальної, а справжньої. Нашої. ❤️</p>
+  </div>
+
+  <div class="greeting-end">
+   <div class="heartline">♡ ♥ ♡ ♥ ♡</div>
+   <div class="signature">З Новим роком,<br>моє маленьке чудо! ❤️</div>
+   <p>Твій Котік дуже-дуже тебе кохає.</p>
+   <button id="greetingStart">ПОЧАТИ НАШУ МАЛЕНЬКУ ВІЧНІСТЬ ❤️</button>
+   <div class="greeting-note">Іди сюди, я тебе подумки вже обіймаю. 💗</div>
+  </div>
+ </div>
+</div>
+
 <div id="viewer">
  <div id="bar"><span id="barFill"></span></div>
  <div id="counter"></div>
@@ -180,8 +306,10 @@ p{color:#ead0df;line-height:1.6}
   <button id="exit" class="exit">✕ ВИХІД</button>
  </div>
 </div>
+
 <audio id="remoteAudio" autoplay playsinline></audio>
 <div id="toast"></div>
+
 <section class="screen" id="final">
  <div class="panel">
   <div class="logo">💋</div>
@@ -193,10 +321,12 @@ p{color:#ead0df;line-height:1.6}
   <button id="homeAgain" class="secondary" style="width:100%;margin-top:10px">НА ГОЛОВНУ</button>
  </div>
 </section>
+
 <script type="module">
 import Peer from "https://esm.sh/peerjs@1.5.4";
 import {ZipReader,BlobReader,BlobWriter}
  from "https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.57/+esm";
+
 const $=id=>document.getElementById(id);
 let zipReader=null,files=[],fileMap=new Map();
 let peer=null,conn=null,room="",host=false,connected=false;
@@ -204,6 +334,8 @@ let mode="solo",currentIndex=0,currentUrl=null;
 let timer=null,remaining=5000,photoStarted=0;
 let paused=false,localStream=null,lastSync=0;
 let playbackToken=0,toastTimer=null,heartTimer=null;
+let greetingStarted=false;
+
 function toast(message){
  $("toast").textContent=message;
  $("toast").classList.add("show");
@@ -213,7 +345,14 @@ function toast(message){
 function show(id){
  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
  $("viewer").classList.remove("active");
+ $("greeting").classList.remove("active");
  if(id)$(id).classList.add("active");
+}
+function showGreeting(){
+ $("viewer").classList.remove("active");
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ $("greeting").classList.add("active");
+ greetingStarted=false;
 }
 function isMacJunk(name){
  const path=String(name||"").replace(/\\/g,"/");
@@ -257,7 +396,6 @@ $("zipInput").onchange=async()=>{
  $("loadingText").textContent="Перевіряємо ZIP. Великий архів може потребувати часу.";
  try{
   if(zipReader){try{await zipReader.close()}catch(e){}}
-  // Вимикаємо Web Workers: Safari іноді не може завантажити worker із CDN.
   zipReader=new ZipReader(new BlobReader(selected),{useWebWorkers:false});
   const entries=await zipReader.getEntries();
   files=entries.filter(e=>
@@ -324,14 +462,11 @@ function kiss(){
  setTimeout(()=>el.remove(),1800);
 }
 async function getBlob(entry){
- // Читаємо лише один файл за раз, не розпаковуємо весь ZIP у пам'ять.
  return await entry.getData(new BlobWriter(mime(entry.filename)),{useWebWorkers:false});
 }
 function waitImage(img,url){
  return new Promise((resolve,reject)=>{
-  const clean=()=>{
-   img.onload=null;img.onerror=null;
-  };
+  const clean=()=>{img.onload=null;img.onerror=null};
   img.onload=()=>{clean();resolve()};
   img.onerror=()=>{clean();reject(new Error("Браузер не зміг декодувати зображення"))};
   img.src=url;
@@ -344,9 +479,7 @@ async function loadPhoto(blob,name,token){
  if(ext==="heic"||ext==="heif"){
   try{
    const module=await import("https://esm.sh/heic2any@0.0.4");
-   const converted=await module.default({
-    blob,toType:"image/jpeg",quality:.9
-   });
+   const converted=await module.default({blob,toType:"image/jpeg",quality:.9});
    displayBlob=Array.isArray(converted)?converted[0]:converted;
   }catch(e){
    throw new Error("Не вдалося конвертувати HEIC-фото. "+e.message);
@@ -396,6 +529,7 @@ async function play(name,remote=false){
  paused=false;remaining=5000;
  $("pause").textContent="Ⅱ ПАУЗА";
  $("viewer").classList.add("active");
+ $("greeting").classList.remove("active");
  $("barFill").style.width="0%";
  $("caption").textContent="Кожен спогад — частинка нашої історії ❤️";
  updateCounter();startHearts();
@@ -473,12 +607,27 @@ async function play(name,remote=false){
   if(host)setTimeout(()=>playFileAt(currentIndex+1),1400);
  }
 }
+
+/* ПОЧАТОК ПЕРЕГЛЯДУ ПІСЛЯ ПРИВІТАННЯ */
+function beginMemories(){
+ if(greetingStarted)return;
+ greetingStarted=true;
+ $("greeting").classList.remove("active");
+ currentIndex=0;
+ playFileAt(0);
+}
+$("greetingStart").onclick=()=>{
+ if(mode==="room")send({type:"beginMemories"});
+ beginMemories();
+};
+
 /* ТЕСТОВИЙ ПЕРЕГЛЯД */
 $("solo").onclick=()=>{
  if(!files.length)return;
  mode="solo";host=true;connected=false;currentIndex=0;
- playFileAt(0);
+ showGreeting();
 };
+
 /* КІМНАТА */
 function setupPeerEvents(){
  peer.on("call",call=>{
@@ -509,6 +658,8 @@ function attach(connection){
    if(localStream)startCall();
   }
   if(data.type==="show"&&!host)play(data.name,true);
+  if(data.type==="greeting"&&!host)showGreeting();
+  if(data.type==="beginMemories"&&!host)beginMemories();
   if(data.type==="pause"&&!host)pausePlayback(false);
   if(data.type==="resume"&&!host)resumePlayback(false);
   if(data.type==="next"&&!host)playFileAt(data.index);
@@ -579,7 +730,8 @@ $("copy").onclick=async()=>{
 };
 $("start").onclick=()=>{
  if(!host||!connected||!files.length)return;
- currentIndex=0;playFileAt(0);
+ send({type:"greeting"});
+ showGreeting();
 };
 function pausePlayback(sendOther=true){
  if(paused)return;
