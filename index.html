@@ -3,270 +3,311 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#160d1c">
+<meta name="theme-color" content="#140b19">
 <title>Наша маленька вічність ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:white;background:radial-gradient(ellipse at 20% 15%,#59304e,transparent 45%),radial-gradient(ellipse at 85% 75%,#442746,transparent 45%),linear-gradient(145deg,#100b18,#211326,#160d1c);overflow:hidden}
+body{margin:0;background:radial-gradient(ellipse at top,#59324e,#160d1c 65%);color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh}
 button,input{font:inherit}
-button{border:0;border-radius:16px;padding:15px 20px;color:white;background:linear-gradient(135deg,#d982ae,#a94f86);font-weight:700;cursor:pointer;box-shadow:0 8px 25px #0003}
-button:disabled{opacity:.5}
-input{width:100%;padding:16px;border-radius:14px;border:1px solid #ffffff30;background:#ffffff12;color:white;text-align:center;font-size:22px;letter-spacing:5px;outline:none}
-input::placeholder{color:#c5a9bc;font-size:15px;letter-spacing:1px}
-.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:25px 18px;text-align:center}
+button{border:0;border-radius:16px;padding:15px;background:linear-gradient(135deg,#e69bc3,#a94f86);color:white;font-weight:800}
+input{width:100%;padding:15px;border:1px solid #ffffff40;border-radius:14px;background:#ffffff12;color:white;text-align:center;font-size:20px}
+input::placeholder{color:#d1afc3;font-size:14px}
+.screen{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px}
 .screen.active{display:flex}
-.panel{width:min(100%,460px);padding:30px 23px;border:1px solid #ffffff20;border-radius:28px;background:#ffffff0c;backdrop-filter:blur(18px);box-shadow:0 20px 70px #0005}
-h1{font-size:clamp(30px,8vw,43px);line-height:1.15;color:#f9d8e9}
-h2{color:#f7d5e7}
-p{color:#d9bfd0;line-height:1.6}
-.small{font-size:13px;color:#bca7b9}
-.stack{display:grid;gap:13px;margin-top:25px}
-.heart{position:fixed;pointer-events:none;opacity:.15;animation:float 9s linear infinite}
-@keyframes float{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
-#viewer{position:fixed;inset:0;background:#100b17;display:none;align-items:center;justify-content:center;overflow:hidden}
+.panel{width:min(100%,450px);padding:27px 21px;border:1px solid #ffffff25;border-radius:27px;background:#ffffff0c;text-align:center;box-shadow:0 20px 60px #0005}
+h1{font-size:36px;color:#ffd7e9}
+h2{color:#ffd7e9}
+p{color:#ddc4d3;line-height:1.55}
+.stack{display:grid;gap:12px;margin-top:22px}
+.secondary{background:#ffffff20}
+.small{font-size:12px;color:#bda5b6}
+#status,#connection{font-size:13px;color:#f0c4dc;margin-top:15px}
+#viewer{display:none;position:fixed;inset:0;background:#100a15;align-items:center;justify-content:center}
 #viewer.active{display:flex}
-#media,#movie{width:100%;height:100%;object-fit:contain}
-#caption{position:absolute;bottom:calc(25px + env(safe-area-inset-bottom));left:15px;right:15px;text-align:center;font-size:18px;color:#ffe5f1;text-shadow:0 2px 12px #000;pointer-events:none}
-#topbar{position:absolute;top:calc(15px + env(safe-area-inset-top));left:15px;right:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2}
-.pill{padding:9px 13px;border-radius:30px;background:#0008;font-size:12px}
-#controls{position:absolute;bottom:calc(75px + env(safe-area-inset-bottom));left:10px;right:10px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;z-index:2}
+#photo,#video{width:100%;height:100%;object-fit:contain}
+#video{display:none}
+#bar{position:absolute;top:0;left:0;width:100%;height:4px;background:#ffffff30}
+#bar span{display:block;height:100%;width:0;background:#f4a9d0}
+#counter{position:absolute;top:calc(20px + env(safe-area-inset-top));right:15px;background:#0009;padding:9px 13px;border-radius:20px}
+#caption{position:absolute;bottom:calc(90px + env(safe-area-inset-bottom));left:15px;right:15px;text-align:center;color:#ffe2f0;text-shadow:0 2px 8px black}
+#controls{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:10px;right:10px;display:flex;justify-content:center;gap:8px}
 #controls button{padding:11px 13px;font-size:12px}
-#progress{position:absolute;top:0;left:0;width:100%;height:3px;background:#ffffff20;z-index:3}
-#progress span{display:block;width:0;height:100%;background:#efa8ce}
-#videoBox{position:fixed;right:12px;top:75px;width:110px;height:145px;display:none;border-radius:20px;overflow:hidden;border:2px solid #e7a6ca;background:#211326;z-index:5}
-#videoBox video{width:100%;height:100%;object-fit:cover}
-#status,#connection{font-size:13px;color:#e8bfd5;min-height:20px;margin-top:15px}
+#cameraBox{display:none;position:fixed;right:10px;top:65px;width:100px;height:135px;z-index:5;border-radius:15px;overflow:hidden;border:2px solid #e99cc4}
+#cameraBox video{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
-<div class="heart" style="left:10%;font-size:25px">♥</div>
-<div class="heart" style="left:75%;font-size:35px;animation-delay:3s">♥</div>
-<div class="heart" style="left:45%;font-size:18px;animation-delay:6s">♥</div>
 
 <section class="screen active" id="home">
 <div class="panel">
-<div style="font-size:42px">❤️</div>
+<div style="font-size:45px">❤️</div>
 <h1>НАША МАЛЕНЬКА ВІЧНІСТЬ</h1>
 <p>Лише ти і я. Наші спогади. Наша історія.</p>
 <div class="stack">
 <button id="create">СТВОРИТИ КІМНАТУ ❤️</button>
-<input id="roomCode" maxlength="6" inputmode="numeric" placeholder="Введи код кімнати">
+<input id="codeInput" maxlength="6" inputmode="numeric" placeholder="Код кімнати">
 <button id="join">ПРИЄДНАТИСЯ</button>
+<button id="chooseZip" class="secondary">📁 ВИБРАТИ АРХІВ ZIP</button>
+<input type="file" id="zipInput" accept=".zip,application/zip" hidden>
 </div>
-<div id="status">Тут починається наша історія...</div>
-<p class="small">Відкривайте посилання в Safari.</p>
+<p id="zipStatus">Архів ще не вибрано</p>
+<div id="status"></div>
 </div>
 </section>
 
 <section class="screen" id="waiting">
 <div class="panel">
-<div style="font-size:42px">💗</div>
+<div style="font-size:45px">💗</div>
 <h2>Твоя кімната створена</h2>
-<p>Передай Лізі цей код:</p>
-<div id="codeDisplay" style="font-size:48px;letter-spacing:9px;font-weight:800;color:#ffd5e8;margin:25px 0">------</div>
-<button id="copyCode">СКОПІЮВАТИ КОД</button>
-<p id="connection">Очікуємо на Лізу...</p>
-<button id="startSolo" style="background:#ffffff20">ПЕРЕГЛЯНУТИ САМОМУ</button>
+<p>Передай Лізі код:</p>
+<div id="roomDisplay" style="font-size:48px;letter-spacing:8px;color:#ffd5e8;font-weight:bold">------</div>
+<div class="stack">
+<button id="copy">СКОПІЮВАТИ КОД</button>
+<button id="start" class="secondary">ПОЧАТИ ПЕРЕГЛЯД</button>
+</div>
+<div id="connection">Очікуємо на Лізу...</div>
 </div>
 </section>
 
 <section class="screen" id="loading">
 <div class="panel">
-<div style="font-size:42px">💞</div>
-<h2>Готуємо наші спогади...</h2>
-<p id="loadText">Підключаємо архів</p>
-<div style="height:5px;background:#ffffff20;border-radius:10px;overflow:hidden;margin-top:20px">
-<div id="loadBar" style="height:100%;width:5%;background:#e99bc2"></div>
-</div>
+<h2>Готуємо наші спогади ❤️</h2>
+<p id="loadingText">Читаємо архів...</p>
 </div>
 </section>
 
 <div id="viewer">
-<div id="progress"><span id="progressBar"></span></div>
-<div id="topbar">
-<div class="pill" id="viewStatus">❤️ НАША ІСТОРІЯ</div>
-<div class="pill" id="counter">0 / 0</div>
-</div>
-<img id="media" alt="" style="display:none">
-<video id="movie" playsinline controls style="display:none"></video>
+<div id="bar"><span id="barFill"></span></div>
+<div id="counter"></div>
+<img id="photo" alt="">
+<video id="video" playsinline controls></video>
 <div id="caption">Кожен спогад — частинка нас ❤️</div>
 <div id="controls">
 <button id="pause">ПАУЗА</button>
-<button id="sound">🔊 ЗВУК</button>
 <button id="mic">🎙 МІКРОФОН</button>
+<button id="next">ДАЛІ ❯</button>
 </div>
 </div>
 
-<div id="videoBox"><video id="remoteVideo" autoplay playsinline></video></div>
+<div id="cameraBox"><video id="remoteVideo" autoplay playsinline></video></div>
 <audio id="remoteAudio" autoplay playsinline></audio>
 
 <section class="screen" id="final">
 <div class="panel">
-<div style="font-size:45px">❤️</div>
-<h1>Це ще не кінець...</h1>
-<p>Попереду може бути контент інтимного характеру.</p>
-<p>Продовжуй лише якщо тобі комфортно. Твоє рішення завжди важливе, і ти можеш відмовитися в будь-який момент.</p>
-<div class="stack">
-<button id="consent">Я ЗГОДНА ПРОДОВЖИТИ ❤️</button>
-<button id="decline" style="background:#ffffff20">НЕ ЗАРАЗ</button>
-</div>
-<p class="small">Камера та мікрофон вмикаються тільки після окремого дозволу Safari.</p>
-</div>
-</section>
-
-<section class="screen" id="camera">
-<div class="panel">
-<h2>Хочу побачити твою усмішку ❤️</h2>
-<p>Якщо хочеш, дозволь Safari використовувати камеру.</p>
-<div class="stack">
-<button id="enableCamera">УВІМКНУТИ КАМЕРУ</button>
-<button id="skipCamera" style="background:#ffffff20">ПРОПУСТИТИ</button>
-</div>
-<p id="cameraStatus" class="small"></p>
+<h1>Наша маленька вічність ❤️</h1>
+<p>Дякую за кожен спогад, за кожну мить і за те, що ти є в моєму житті.</p>
+<h2>Я КОХАЮ ТЕБЕ, МОЯ КИЦЮ ❤️</h2>
 </div>
 </section>
 
 <script type="module">
 import Peer from "https://esm.sh/peerjs@1.5.4";
-import {ZipReader,HttpRangeReader,BlobWriter} from "https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.57/+esm";
+import {ZipReader,BlobReader,BlobWriter} from "https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.57/+esm";
 
-const ZIP_URL="https://github.com/dobipidor-code/nasha-malenka-vichnist-2026/releases/download/v1.0/memories.zip";
 const $=id=>document.getElementById(id);
-const screens=["home","waiting","loading","final","camera"];
+let zipFile=null,zipReader=null,files=[],current=0;
+let peer=null,conn=null,room="",host=false,connected=false;
+let timer=null,paused=false,localStream=null;
+let currentUrl=null,started=false,loading=false;
 
-function screen(id){
- screens.forEach(s=>$(s).classList.toggle("active",s===id));
+function show(id){
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
  $("viewer").classList.remove("active");
+ if(id)$(id).classList.add("active");
 }
 
-let peer=null,conn=null,room="",isHost=false,connected=false;
-let entries=[],index=0,timer=null,paused=false,started=false;
-let localAudio=null,localCamera=null,remotePeerId=null;
-let audioCall=null,videoCall=null;
-let currentObjectURL=null,showGeneration=0;
-let zipReader=null;
-let gifStarted=0,gifDurationMs=3000;
-let syncTimer=null;
+$("chooseZip").onclick=()=>$("zipInput").click();
 
-function status(t){$("status").textContent=t}
-function send(data){if(conn&&conn.open)conn.send(data)}
-function randomCode(){return String(Math.floor(100000+Math.random()*900000))}
+$("zipInput").onchange=()=>{
+ const f=$("zipInput").files[0];
+ if(!f)return;
+ zipFile=f;
+ $("zipStatus").textContent="Вибрано: "+f.name+" ("+(f.size/1024/1024).toFixed(1)+" МБ) ❤️";
+};
+
 function shuffle(a){
  for(let i=a.length-1;i>0;i--){
-  let j=Math.floor(Math.random()*(i+1));
+  const j=Math.floor(Math.random()*(i+1));
   [a[i],a[j]]=[a[j],a[i]];
  }
  return a;
 }
-function mime(name){
- const ext=name.split(".").pop().toLowerCase();
- return ({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",mp4:"video/mp4",m4v:"video/mp4",webm:"video/webm",mov:"video/quicktime"})[ext]||"application/octet-stream";
-}
-function isImage(n){return /\.(jpe?g|png|webp|gif)$/i.test(n)}
-function isVideo(n){return /\.(mp4|m4v|webm|mov)$/i.test(n)}
-function isGif(n){return /\.gif$/i.test(n)}
 
-async function loadArchive(){
- screen("loading");
- $("loadText").textContent="Знаходимо наші фотографії та відео...";
- $("loadBar").style.width="15%";
+function imageFile(n){return /\.(jpg|jpeg|png|webp|gif)$/i.test(n)}
+function videoFile(n){return /\.(mp4|m4v|webm|mov)$/i.test(n)}
+function mime(n){
+ const e=n.split(".").pop().toLowerCase();
+ return ({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",mp4:"video/mp4",m4v:"video/mp4",webm:"video/webm",mov:"video/quicktime"})[e]||"application/octet-stream";
+}
+
+async function readZip(){
+ if(!zipFile){
+  alert("Спочатку вибери memories.zip через кнопку «Вибрати архів ZIP».");
+  return false;
+ }
+ show("loading");
+ $("loadingText").textContent="Відкриваємо ZIP. Великий архів може читатися певний час...";
  try{
   if(zipReader)try{await zipReader.close()}catch(e){}
-  zipReader=new ZipReader(new HttpRangeReader(ZIP_URL));
-  const all=await zipReader.getEntries();
-  const files=all.filter(e=>!e.directory&&(isImage(e.filename)||isVideo(e.filename)));
-  if(!files.length)throw new Error("В архіві не знайдено фотографій або відео.");
-  entries=shuffle(files);
-  $("loadText").textContent="Знайдено "+files.length+" спогадів ❤️";
-  $("loadBar").style.width="100%";
+  zipReader=new ZipReader(new BlobReader(zipFile));
+  const list=await zipReader.getEntries();
+  files=shuffle(list.filter(e=>!e.directory&&(imageFile(e.filename)||videoFile(e.filename))));
+  if(!files.length)throw new Error("У ZIP не знайдено фотографій або відео.");
+  $("loadingText").textContent="Знайдено "+files.length+" спогадів ❤️";
   return true;
  }catch(e){
+  $("loadingText").textContent="Помилка читання архіву: "+e.message;
   console.error(e);
-  $("loadText").textContent="Не вдалося відкрити архів: "+(e.message||e);
-  if(zipReader){try{await zipReader.close()}catch(x){}zipReader=null}
   return false;
  }
 }
 
-async function entryBlob(entry){
- if(!zipReader)throw new Error("Архів не відкритий");
- return await entry.getData(new BlobWriter(mime(entry.filename)));
+function send(data){
+ if(conn&&conn.open)conn.send(data);
 }
 
-function gifDuration(buffer){
- const b=new Uint8Array(buffer);
- let total=0;
- for(let i=0;i<b.length-7;i++){
-  if(b[i]===0x21&&b[i+1]===0xF9&&b[i+2]===0x04){
-   total+=(b[i+4]+(b[i+5]<<8))*10;
-   i+=7;
+function code(){return String(Math.floor(100000+Math.random()*900000))}
+
+function setupCalls(){
+ peer.on("call",call=>{
+  call.answer(localStream||undefined);
+  call.on("stream",stream=>{
+   $("remoteAudio").srcObject=stream;
+   $("remoteAudio").play().catch(()=>{});
+   if(stream.getVideoTracks().length){
+    $("remoteVideo").srcObject=stream;
+    $("cameraBox").style.display="block";
+   }
+  });
+ });
+}
+
+function attach(c){
+ conn=c;
+ c.on("open",()=>{
+  connected=true;
+  $("connection").textContent="❤️ Ви з'єднані!";
+  send({type:"hello"});
+ });
+ c.on("data",data=>{
+  if(!data||!data.type)return;
+  if(data.type==="hello"){
+   connected=true;
+   $("connection").textContent="❤️ Ви з Лізою з'єднані!";
   }
- }
- return Math.max(total,1000);
+  if(data.type==="show"&&!host)play(data.index,true);
+  if(data.type==="pause"&&!host){
+   paused=true;
+   $("video").pause();
+   clearTimeout(timer);
+  }
+  if(data.type==="resume"&&!host){
+   paused=false;
+   if($("video").style.display==="block")$("video").play().catch(()=>{});
+   else play(current,true);
+  }
+  if(data.type==="next"&&!host)play(data.index,true);
+  if(data.type==="sync"&&!host&&$("video").style.display==="block"){
+   if(Math.abs($("video").currentTime-data.time)>1.5)$("video").currentTime=data.time;
+  }
+ });
+ c.on("close",()=>{$("connection").textContent="З'єднання втрачено";});
 }
 
-async function playItem(nextIndex,fromRemote=false){
- if(!entries.length)return;
- clearTimeout(timer);
- showGeneration++;
- const generation=showGeneration;
- index=(nextIndex+entries.length)%entries.length;
- const entry=entries[index];
+$("create").onclick=()=>{
+ host=true;room=code();
+ peer=new Peer("vichnist-"+room);
+ peer.on("open",()=>{
+  $("roomDisplay").textContent=room;
+  show("waiting");
+ });
+ peer.on("connection",attach);
+ peer.on("error",e=>{$("status").textContent="Помилка: "+e.type});
+ setupCalls();
+};
 
- $("counter").textContent=(index+1)+" / "+entries.length;
- $("caption").textContent="Кожен спогад — частинка нас ❤️";
- $("progressBar").style.width="0%";
- $("media").style.display="none";
- $("movie").style.display="none";
- $("movie").pause();
-
- if(currentObjectURL){
-  URL.revokeObjectURL(currentObjectURL);
-  currentObjectURL=null;
+$("join").onclick=()=>{
+ room=$("codeInput").value.trim();
+ if(!/^\d{6}$/.test(room)){
+  $("status").textContent="Введи шестизначний код";
+  return;
  }
+ host=false;
+ peer=new Peer();
+ peer.on("open",()=>{
+  attach(peer.connect("vichnist-"+room,{reliable:true}));
+  show("waiting");
+ });
+ peer.on("error",e=>$("status").textContent="Помилка: "+e.type);
+ setupCalls();
+};
 
+$("copy").onclick=async()=>{
  try{
-  const blob=await entryBlob(entry);
-  if(generation!==showGeneration)return;
-  currentObjectURL=URL.createObjectURL(blob);
+  await navigator.clipboard.writeText(room);
+  $("copy").textContent="СКОПІЙОВАНО ❤️";
+ }catch(e){
+  $("copy").textContent=room;
+ }
+};
 
-  if(isVideo(entry.filename)){
-   const v=$("movie");
-   v.src=currentObjectURL;
+$("start").onclick=async()=>{
+ if(!host)return;
+ if(loading)return;
+ loading=true;
+ const ok=await readZip();
+ loading=false;
+ if(ok)play(0);
+};
+
+function stopMedia(){
+ clearTimeout(timer);
+ $("video").pause();
+ if(currentUrl)URL.revokeObjectURL(currentUrl);
+ currentUrl=null;
+}
+
+async function play(i,remote=false){
+ if(!files.length)return;
+ stopMedia();
+ current=(i+files.length)%files.length;
+ const entry=files[current];
+ $("viewer").classList.add("active");
+ $("counter").textContent=(current+1)+" / "+files.length;
+ $("photo").style.display="none";
+ $("video").style.display="none";
+ $("barFill").style.width="0%";
+ try{
+  const blob=await entry.getData(new BlobWriter(mime(entry.filename)));
+  currentUrl=URL.createObjectURL(blob);
+  if(host&&!remote)send({type:"show",index:current});
+
+  if(videoFile(entry.filename)){
+   const v=$("video");
+   v.src=currentUrl;
    v.style.display="block";
-   v.currentTime=0;
-   v.onended=()=>{if(isHost)advance()};
-   v.onloadedmetadata=()=>{
-    if(generation!==showGeneration)return;
-    v.play().catch(()=>{$("caption").textContent="Натисни ▶, щоб відтворити відео ❤️"});
-   };
+   v.onended=()=>{if(host)next()};
    v.ontimeupdate=()=>{
     if(v.duration){
-     $("progressBar").style.width=(v.currentTime/v.duration*100)+"%";
-     if(isHost&&connected&&Math.floor(v.currentTime)%4===0&&Math.floor(v.currentTime)!==v.dataset.lastSync){
-      v.dataset.lastSync=Math.floor(v.currentTime);
-      send({type:"sync",index,time:v.currentTime});
+     $("barFill").style.width=(v.currentTime/v.duration*100)+"%";
+     if(host&&connected&&Math.floor(v.currentTime)%5===0&&v.dataset.last!==String(Math.floor(v.currentTime))){
+      v.dataset.last=String(Math.floor(v.currentTime));
+      send({type:"sync",index:current,time:v.currentTime});
      }
     }
    };
-   if(isHost&&!fromRemote)send({type:"show",index,kind:"video"});
+   await v.play().catch(()=>{});
   }else{
-   const img=$("media");
-   img.src=currentObjectURL;
-   img.style.display="block";
-   let duration=3000;
-   if(isGif(entry.filename)){
-    duration=gifDuration(await blob.arrayBuffer());
-   }
-   gifDurationMs=duration;
-   gifStarted=Date.now();
-   if(isHost&&!fromRemote)send({type:"show",index,kind:"image",duration});
+   $("photo").src=currentUrl;
+   $("photo").style.display="block";
+   const duration=entry.filename.toLowerCase().endsWith(".gif")?8000:3000;
+   const started=Date.now();
    const tick=()=>{
-    if(generation!==showGeneration||paused)return;
-    const elapsed=Date.now()-gifStarted;
-    $("progressBar").style.width=Math.min(100,elapsed/duration*100)+"%";
+    if(paused)return;
+    const elapsed=Date.now()-started;
+    $("barFill").style.width=Math.min(100,elapsed/duration*100)+"%";
     if(elapsed>=duration){
-     if(isHost)advance();
+     if(host)next();
      return;
     }
     timer=setTimeout(tick,100);
@@ -274,253 +315,60 @@ async function playItem(nextIndex,fromRemote=false){
    timer=setTimeout(tick,100);
   }
  }catch(e){
-  console.error("Помилка файлу:",entry.filename,e);
-  if(isHost)advance();
- }
-}
-
-function advance(){
- if(!entries.length)return;
- playItem(index+1);
-}
-function startShow(){
- if(started)return;
- started=true;
- $("viewer").classList.add("active");
- $("viewer").style.display="flex";
- playItem(0);
-}
-function stopShow(){
- clearTimeout(timer);
- clearInterval(syncTimer);
- showGeneration++;
- $("movie").pause();
- $("viewer").classList.remove("active");
- $("viewer").style.display="none";
- started=false;
-}
-
-function handleMessage(data){
- if(!data||!data.type)return;
-
- if(data.type==="hello"){
-  connected=true;
-  $("connection").textContent="❤️ Ви з'єднані!";
-  if(isHost)send({type:"hello"});
- }
- if(data.type==="show"&&!isHost){
-  if(!started){
-   started=true;
-   $("viewer").classList.add("active");
-   $("viewer").style.display="flex";
-  }
-  playItem(data.index,true);
- }
- if(data.type==="pause"){
-  paused=true;
-  $("movie").pause();
-  clearTimeout(timer);
-  $("pause").textContent="ПРОДОВЖИТИ";
- }
- if(data.type==="resume"){
-  paused=false;
-  $("pause").textContent="ПАУЗА";
-  if($("movie").style.display==="block")$("movie").play().catch(()=>{});
-  else{
-   gifStarted=Date.now()-(parseFloat($("progressBar").style.width)||0)*gifDurationMs/100;
-   playItem(index,true);
-  }
- }
- if(data.type==="sync"&&!isHost){
-  if(index===data.index&&$("movie").style.display==="block"){
-   if(Math.abs($("movie").currentTime-data.time)>1.5){
-    $("movie").currentTime=data.time;
-   }
-  }
- }
- if(data.type==="mic-status"){
-  $("viewStatus").textContent=data.enabled?"🎙 МІКРОФОН УВІМКНЕНО":"❤️ НАША ІСТОРІЯ";
- }
- if(data.type==="camera-ready")$("viewStatus").textContent="❤️ ВИ РАЗОМ";
- if(data.type==="stop")stopShow();
-}
-
-function attachConnection(c){
- conn=c;
- c.on("open",()=>{
-  connected=true;
-  remotePeerId=c.peer;
-  $("connection").textContent="❤️ Ви з Лізою з'єднані!";
-  send({type:"hello"});
- });
- c.on("data",handleMessage);
- c.on("close",()=>{
-  connected=false;
-  $("connection").textContent="З'єднання перервано";
- });
- c.on("error",e=>console.error(e));
-}
-
-function setupPeerCalls(){
- peer.on("call",call=>{
-  if(localAudio){
-   call.answer(localAudio);
-  }else if(localCamera){
-   call.answer(localCamera);
-  }else{
-   call.answer();
-  }
-  call.on("stream",stream=>{
-   if(stream.getVideoTracks().length){
-    $("remoteVideo").srcObject=stream;
-    $("videoBox").style.display="block";
-   }
-   if(stream.getAudioTracks().length){
-    $("remoteAudio").srcObject=stream;
-    $("remoteAudio").play().catch(()=>{});
-   }
-  });
- });
-}
-
-$("create").onclick=()=>{
- room=randomCode();
- isHost=true;
- peer=new Peer("vichnist-"+room);
- peer.on("open",()=>{
-  $("codeDisplay").textContent=room;
-  screen("waiting");
- });
- peer.on("connection",attachConnection);
- peer.on("error",e=>{
-  status("Помилка з'єднання: "+e.type);
   console.error(e);
- });
- setupPeerCalls();
-};
-
-$("join").onclick=()=>{
- room=$("roomCode").value.trim();
- if(!/^\d{6}$/.test(room)){
-  status("Введи шестизначний код кімнати");
-  return;
+  if(host)next();
  }
- isHost=false;
- peer=new Peer();
- peer.on("open",()=>{
-  const c=peer.connect("vichnist-"+room,{reliable:true});
-  attachConnection(c);
-  screen("waiting");
- });
- peer.on("error",e=>status("Не вдалося підключитися: "+e.type));
- setupPeerCalls();
+}
+
+function next(){
+ if(!host)return;
+ const n=(current+1)%files.length;
+ send({type:"next",index:n});
+ play(n);
+}
+
+$("next").onclick=()=>{if(host)next()};
+$("pause").onclick=()=>{
+ paused=!paused;
+ $("pause").textContent=paused?"ПРОДОВЖИТИ":"ПАУЗА";
+ if(paused){
+  clearTimeout(timer);
+  $("video").pause();
+  send({type:"pause"});
+ }else{
+  if($("video").style.display==="block")$("video").play().catch(()=>{});
+  send({type:"resume"});
+  play(current,true);
+ }
 };
 
-$("copyCode").onclick=async()=>{
+$("mic").onclick=async()=>{
  try{
-  await navigator.clipboard.writeText(room);
-  $("copyCode").textContent="СКОПІЙОВАНО ❤️";
- }catch(e){
-  $("copyCode").textContent="КОД: "+room;
- }
-};
-
-$("startSolo").onclick=async()=>{
- if(!isHost){
-  status("Перегляд запускає власник кімнати");
-  return;
- }
- const ok=await loadArchive();
- if(ok)startShow();
-};
-
-async function enableMic(){
- if(!navigator.mediaDevices?.getUserMedia){
-  $("mic").textContent="МІКРОФОН НЕДОСТУПНИЙ";
-  return;
- }
- try{
-  if(!localAudio){
-   localAudio=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
-   if(peer&&remotePeerId){
-    audioCall=peer.call(remotePeerId,localAudio);
-    audioCall.on("stream",s=>{
+  if(!navigator.mediaDevices?.getUserMedia)throw new Error("Мікрофон недоступний");
+  if(!localStream){
+   localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+   if(peer&&conn&&conn.open){
+    const call=peer.call(conn.peer,localStream);
+    call.on("stream",s=>{
      $("remoteAudio").srcObject=s;
      $("remoteAudio").play().catch(()=>{});
     });
    }
+  }else{
+   const t=localStream.getAudioTracks()[0];
+   t.enabled=!t.enabled;
+   $("mic").textContent=t.enabled?"🎙 МІКРОФОН":"🔇 ВИМКНЕНО";
   }
-  const track=localAudio.getAudioTracks()[0];
-  track.enabled=!track.enabled;
-  $("mic").textContent=track.enabled?"🎙 МІКРОФОН УВІМКНЕНО":"🔇 МІКРОФОН ВИМКНЕНО";
-  send({type:"mic-status",enabled:track.enabled});
  }catch(e){
-  $("mic").textContent="🎙 ДОЗВОЛИТИ МІКРОФОН";
-  console.warn(e);
- }
-}
-$("mic").onclick=enableMic;
-
-$("pause").onclick=()=>{
- if(paused){
-  paused=false;
-  $("pause").textContent="ПАУЗА";
-  if($("movie").style.display==="block")$("movie").play().catch(()=>{});
-  else{
-   const elapsed=parseFloat($("progressBar").style.width)||0;
-   gifStarted=Date.now()-elapsed*gifDurationMs/100;
-   playItem(index,true);
-  }
-  send({type:"resume"});
- }else{
-  paused=true;
-  $("pause").textContent="ПРОДОВЖИТИ";
-  $("movie").pause();
-  clearTimeout(timer);
-  send({type:"pause"});
- }
-};
-
-$("sound").onclick=()=>{
- const v=$("movie");
- v.muted=!v.muted;
- $("sound").textContent=v.muted?"🔇 БЕЗ ЗВУКУ":"🔊 ЗВУК";
-};
-
-$("consent").onclick=()=>screen("camera");
-$("decline").onclick=()=>screen("home");
-$("skipCamera").onclick=()=>screen("home");
-
-$("enableCamera").onclick=async()=>{
- try{
-  localCamera=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
-  $("cameraStatus").textContent="Камеру дозволено ❤️";
-  $("remoteVideo").srcObject=localCamera;
-  $("videoBox").style.display="block";
-  if(peer&&remotePeerId){
-   videoCall=peer.call(remotePeerId,localCamera);
-   videoCall.on("stream",s=>{
-    $("remoteVideo").srcObject=s;
-    $("videoBox").style.display="block";
-   });
-  }
-  send({type:"camera-ready"});
- }catch(e){
-  $("cameraStatus").textContent="Доступ до камери не надано. Можна продовжити без неї.";
-  console.warn(e);
+  alert("Не вдалося ввімкнути мікрофон: "+e.message);
  }
 };
 
 window.addEventListener("beforeunload",()=>{
- clearTimeout(timer);
+ stopMedia();
  if(zipReader)zipReader.close();
- if(localAudio)localAudio.getTracks().forEach(t=>t.stop());
- if(localCamera)localCamera.getTracks().forEach(t=>t.stop());
+ if(localStream)localStream.getTracks().forEach(t=>t.stop());
 });
-
-if(!window.isSecureContext){
- status("Для мікрофона й камери відкрий сайт через HTTPS.");
-}
 </script>
 </body>
 </html>
