@@ -1,78 +1,97 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#170d19">
+<meta name="theme-color" content="#250d25">
 <title>Наша маленька вічність ❤️</title>
 <style>
 *{box-sizing:border-box}
+:root{
+ --pink:#ff8fc8;
+ --light:#ffd9ec;
+ --neon:#ff4fa8;
+ --deep:#260d29;
+}
 body{
  margin:0;min-height:100vh;color:#fff;
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- background:radial-gradient(ellipse at 50% -10%,#92536f,transparent 48%),
- radial-gradient(ellipse at 0% 80%,#49233d,transparent 48%),
- linear-gradient(150deg,#211321,#100b17 75%);
+ background:
+ radial-gradient(ellipse at 50% -10%,#ff8bc966,transparent 48%),
+ radial-gradient(ellipse at 0% 80%,#c43e9566,transparent 48%),
+ radial-gradient(ellipse at 100% 50%,#772b8066,transparent 48%),
+ linear-gradient(150deg,#351333,#170c20 75%);
+ background-attachment:fixed;
 }
 button,input{font:inherit}
 button{
- border:1px solid #ffffff30;border-radius:18px;padding:14px;
- color:white;font-weight:800;
- background:linear-gradient(135deg,#efb0ce,#b85f8d);
- box-shadow:0 8px 25px #0004;cursor:pointer;
+ border:1px solid #ffd9ec80;border-radius:18px;padding:14px;
+ color:#fff;font-weight:850;
+ background:linear-gradient(135deg,#ffb8dc,#e64c9b 55%,#bd3e91);
+ box-shadow:0 0 12px #ff70b955,0 8px 28px #0005,inset 0 1px 0 #fff8;
+ cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s;
 }
-button:disabled{opacity:.4}
+button:active{transform:scale(.97);filter:brightness(1.12)}
+button:disabled{opacity:.4;filter:grayscale(.5)}
 input{
- width:100%;padding:15px;border:1px solid #ffffff35;
- border-radius:15px;background:#ffffff12;color:white;
- text-align:center;font-size:20px;
+ width:100%;padding:15px;border:1px solid #ffb9dc70;
+ border-radius:15px;background:#ffffff15;color:white;
+ text-align:center;font-size:20px;outline:none;
+ box-shadow:inset 0 0 15px #ff7dbb12;
 }
-input::placeholder{color:#d8b3c8;font-size:14px}
+input:focus{border-color:#ff9bcf;box-shadow:0 0 18px #ff69b766}
+input::placeholder{color:#f3c0db;font-size:14px}
 .screen{
- display:none;min-height:100vh;align-items:center;
+ display:none;position:relative;z-index:1;
+ min-height:100vh;align-items:center;
  justify-content:center;padding:20px;
 }
 .screen.active{display:flex}
 .panel{
  width:min(100%,450px);padding:28px 22px;
- border:1px solid #ffffff2c;border-radius:30px;
- background:linear-gradient(145deg,#ffffff18,#ffffff08);
+ border:1px solid #ffc4e65c;border-radius:30px;
+ background:linear-gradient(145deg,#ffb4dc24,#ffffff0d);
  backdrop-filter:blur(22px);text-align:center;
- box-shadow:0 25px 80px #0006;
+ box-shadow:0 0 25px #ff68b52b,0 25px 80px #0007,inset 0 1px 0 #ffffff20;
 }
-.logo{font-size:52px;filter:drop-shadow(0 0 20px #ff9ecb)}
-h1{font-size:clamp(27px,8vw,36px);line-height:1.15;color:#ffe8f1}
-h2{color:#ffd8e9}
-p{color:#ead0df;line-height:1.6}
+.logo{
+ font-size:58px;filter:drop-shadow(0 0 12px #ff8fc8) drop-shadow(0 0 25px #ff4fa8);
+ animation:logoGlow 3s ease-in-out infinite;
+}
+@keyframes logoGlow{50%{transform:scale(1.07);filter:drop-shadow(0 0 22px #ff8fc8) drop-shadow(0 0 40px #ff4fa8)}}
+h1{font-size:clamp(27px,8vw,36px);line-height:1.15;color:#fff0f8;text-shadow:0 0 18px #ff78ba88}
+h2{color:#ffd8ed;text-shadow:0 0 14px #ff72b955}
+p{color:#f4d4e7;line-height:1.6}
 .stack{display:grid;gap:12px;margin-top:20px}
-.secondary{background:#ffffff16}
-.test{background:linear-gradient(135deg,#f8d2e3,#d88bb2);color:#482239}
-.small{font-size:12px;color:#c9aebe}
-#zipStatus,#connection{font-size:13px;color:#ffd2e5;margin-top:14px;overflow-wrap:anywhere}
-.heartline{color:#f5a9cb;letter-spacing:8px}
-#waitingCode{font-size:46px;letter-spacing:8px;color:#ffd5e8;font-weight:900;margin:16px 0}
+.secondary{background:linear-gradient(135deg,#ffffff24,#ff9dce25)}
+.test{background:linear-gradient(135deg,#ffe3f1,#ff8fc8);color:#58213f}
+.small{font-size:12px;color:#e7b8d2}
+#zipStatus,#connection{font-size:13px;color:#ffd2e9;margin-top:14px;overflow-wrap:anywhere}
+.heartline{color:#ffadd4;letter-spacing:8px;text-shadow:0 0 12px #ff54ad}
+#waitingCode{font-size:46px;letter-spacing:8px;color:#ffd5eb;font-weight:900;margin:16px 0;text-shadow:0 0 20px #ff54ad}
 
-/* ЕКРАН ПРИВІТАННЯ */
+/* ПРИВІТАННЯ */
 #greeting{
  display:none;position:fixed;inset:0;z-index:15;
  overflow-y:auto;padding:calc(22px + env(safe-area-inset-top)) 15px calc(25px + env(safe-area-inset-bottom));
  background:
- radial-gradient(ellipse at 50% 0%,#a95e82a8,transparent 55%),
- radial-gradient(ellipse at 0% 90%,#612d53a0,transparent 55%),
- linear-gradient(155deg,#211321,#100914 85%);
+ radial-gradient(ellipse at 50% 0%,#ff75b875,transparent 55%),
+ radial-gradient(ellipse at 0% 90%,#d23e9b66,transparent 55%),
+ linear-gradient(155deg,#351333,#160b1c 85%);
 }
 #greeting.active{display:block}
 .greeting-card{
  width:min(100%,700px);margin:0 auto;padding:30px 23px;
- border:1px solid #ffffff30;border-radius:28px;
- background:linear-gradient(145deg,#ffffff18,#ffffff09);
- box-shadow:0 25px 80px #0008;
+ border:1px solid #ffc5e777;border-radius:28px;
+ background:linear-gradient(145deg,#ffb4dc25,#ffffff0c);
+ box-shadow:0 0 35px #ff55aa35,0 25px 80px #0008;
  backdrop-filter:blur(20px);
 }
 .greeting-top{text-align:center;margin-bottom:25px}
 .greeting-top .big-heart{
- font-size:58px;display:block;
- filter:drop-shadow(0 0 22px #ff8fc4);
+ font-size:64px;display:block;
+ filter:drop-shadow(0 0 22px #ff55ad);
  animation:heartBeat 1.8s infinite;
 }
 @keyframes heartBeat{
@@ -81,54 +100,39 @@ p{color:#ead0df;line-height:1.6}
  20%,40%{transform:scale(1)}
 }
 .greeting-top h1{margin:15px 0 8px}
-.greeting-top p{color:#f5c5dc}
-#greetingText{
- color:#f8e4ed;font-size:16px;line-height:1.9;
- white-space:normal;
-}
-#greetingText p{margin:0 0 19px;color:#f3dce7}
-#greetingText .highlight{
- color:#ffd0e4;font-weight:750;
- text-shadow:0 0 15px #ff8fbd55;
-}
-.greeting-end{
- text-align:center;margin-top:28px;padding-top:24px;
- border-top:1px solid #ffffff25;
-}
-.greeting-end .signature{
- color:#ffd3e5;font-size:23px;font-weight:850;
- line-height:1.5;
-}
+.greeting-top p{color:#ffd0e6}
+#greetingText{color:#ffe9f3;font-size:16px;line-height:1.9;white-space:normal}
+#greetingText p{margin:0 0 19px;color:#f9e2ee}
+#greetingText .highlight{color:#ffd0e4;font-weight:750;text-shadow:0 0 15px #ff8fbd55}
+.greeting-end{text-align:center;margin-top:28px;padding-top:24px;border-top:1px solid #ffb5d944}
+.greeting-end .signature{color:#ffd3e9;font-size:23px;font-weight:850;line-height:1.5;text-shadow:0 0 15px #ff64b4}
 #greetingStart{
- width:100%;margin-top:22px;padding:17px;
- font-size:14px;letter-spacing:.3px;
- background:linear-gradient(135deg,#ffd6e7,#d779a6);
- color:#492037;
+ width:100%;margin-top:22px;padding:17px;font-size:14px;letter-spacing:.3px;
+ background:linear-gradient(135deg,#ffe0ef,#ff8ac5 55%,#e84b9b);
+ color:#54203e;box-shadow:0 0 25px #ff60b977,0 8px 25px #0005;
 }
-.greeting-note{font-size:12px;color:#cdaabe;margin-top:12px}
+.greeting-note{font-size:12px;color:#edb8d5;margin-top:12px}
 
 /* ПЕРЕГЛЯД */
 #viewer{
- display:none;position:fixed;inset:0;
- background:radial-gradient(ellipse at center,#2c1b2b,#09070c 80%);
+ display:none;position:fixed;inset:0;z-index:2;
+ background:radial-gradient(ellipse at center,#542449,#09070c 80%);
  align-items:center;justify-content:center;overflow:hidden;
 }
 #viewer.active{display:flex}
-#photo,#video{
- width:100%;height:100%;object-fit:contain;
- position:absolute;inset:0;
-}
+#photo,#video{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 #photo,#video{display:none}
 #shade{
  position:absolute;inset:0;pointer-events:none;z-index:1;
  background:linear-gradient(180deg,#0005,transparent 25%,transparent 65%,#0008);
 }
 #bar{position:absolute;top:0;left:0;width:100%;height:4px;background:#ffffff30;z-index:5}
-#barFill{display:block;height:100%;width:0%;background:#ffd5e8;box-shadow:0 0 12px #f8b5d5}
+#barFill{display:block;height:100%;width:0%;background:#ffb9dc;box-shadow:0 0 15px #ff4fa8}
 #counter{
  position:absolute;top:calc(17px + env(safe-area-inset-top));
- right:14px;background:#160b19d9;border:1px solid #ffffff30;
+ right:14px;background:#32132ee8;border:1px solid #ffb9dc70;
  padding:9px 14px;border-radius:25px;z-index:6;font-size:13px;
+ box-shadow:0 0 15px #ff60ad55;
 }
 #caption{
  position:absolute;bottom:calc(105px + env(safe-area-inset-bottom));
@@ -141,7 +145,7 @@ p{color:#ead0df;line-height:1.6}
  align-items:center;gap:7px;z-index:7;flex-wrap:wrap;
 }
 #controls button{padding:12px 13px;font-size:11px;border-radius:15px}
-#controls .exit{background:#ffffff20}
+#controls .exit{background:linear-gradient(135deg,#ffffff30,#d64d8c66)}
 #kissLayer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
 .floating-heart{
  position:absolute;bottom:-50px;color:#ffb9d6;
@@ -163,17 +167,36 @@ p{color:#ead0df;line-height:1.6}
  65%{opacity:1;transform:translate(-50%,-50%) scale(1)}
  100%{opacity:0;transform:translate(-50%,-75%) scale(1.5)}
 }
+
+/* СЕРДЕЧКА НА ВСІХ ЕКРАНАХ */
+#ambientHearts{
+ position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+}
+.ambient-heart{
+ position:absolute;bottom:-45px;opacity:0;
+ color:#ff9dce;text-shadow:0 0 12px #ff4fa8,0 0 25px #ff4fa866;
+ animation:ambientFloat linear forwards;
+}
+@keyframes ambientFloat{
+ 0%{transform:translate3d(0,0,0) rotate(0deg) scale(.6);opacity:0}
+ 12%{opacity:.65}
+ 80%{opacity:.5}
+ 100%{transform:translate3d(var(--drift),-115vh,0) rotate(35deg) scale(1.25);opacity:0}
+}
 #toast{
  position:fixed;left:50%;bottom:calc(95px + env(safe-area-inset-bottom));
  transform:translateX(-50%);z-index:20;padding:12px 18px;
- border-radius:20px;background:#2c1728e8;border:1px solid #ffffff30;
+ border-radius:20px;background:#3b1838ed;border:1px solid #ffb9dc70;
  color:white;font-size:13px;opacity:0;pointer-events:none;
  transition:opacity .3s;max-width:90%;text-align:center;
+ box-shadow:0 0 20px #ff55aa55;
 }
 #toast.show{opacity:1}
 </style>
 </head>
 <body>
+
+<div id="ambientHearts"></div>
 
 <section class="screen active" id="home">
  <div class="panel">
@@ -189,7 +212,7 @@ p{color:#ead0df;line-height:1.6}
    <button id="join" disabled>ПРИЄДНАТИСЯ ДО КОХАНОЇ</button>
   </div>
   <p id="zipStatus">Спочатку вибери memories.zip</p>
-  <div style="margin-top:25px;border-top:1px solid #ffffff20;padding-top:20px">
+  <div style="margin-top:25px;border-top:1px solid #ffb9dc40;padding-top:20px">
    <button id="solo" class="test" disabled style="width:100%">✨ ТЕСТОВИЙ ПЕРЕГЛЯД</button>
    <p class="small">Ця кнопка лише для перевірки. Ліза користується кімнатою вище ❤️</p>
   </div>
@@ -219,7 +242,6 @@ p{color:#ead0df;line-height:1.6}
  </div>
 </section>
 
-<!-- РОМАНТИЧНЕ ПРИВІТАННЯ -->
 <div id="greeting">
  <div class="greeting-card">
   <div class="greeting-top">
@@ -300,6 +322,7 @@ import {ZipReader,BlobReader,BlobWriter}
  from "https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.57/+esm";
 
 const $=id=>document.getElementById(id);
+
 let zipReader=null,files=[],fileMap=new Map();
 let peer=null,conn=null,room="",host=false,connected=false;
 let mode="solo",currentIndex=0,currentUrl=null;
@@ -307,6 +330,8 @@ let timer=null,remaining=5000,photoStarted=0;
 let paused=false,localStream=null,lastSync=0;
 let playbackToken=0,toastTimer=null,heartTimer=null;
 let greetingStarted=false;
+let outgoingCall=null;
+let activeCalls=new Set();
 
 function toast(message){
  $("toast").textContent=message;
@@ -314,6 +339,25 @@ function toast(message){
  clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3500);
 }
+
+/* ДЕКОРАТИВНІ СЕРДЕЧКА НА ВСІЙ СТОРІНЦІ */
+(function ambientHearts(){
+ const symbols=["♡","♥","💕","💗","✨","💖"];
+ setInterval(()=>{
+  const layer=$("ambientHearts");
+  if(!layer)return;
+  const el=document.createElement("span");
+  el.className="ambient-heart";
+  el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  el.style.left=(Math.random()*100)+"%";
+  el.style.fontSize=(12+Math.random()*19)+"px";
+  el.style.setProperty("--drift",(Math.random()*100-50)+"px");
+  el.style.animationDuration=(9+Math.random()*9)+"s";
+  layer.appendChild(el);
+  setTimeout(()=>el.remove(),19000);
+ },850);
+})();
+
 function show(id){
  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
  $("viewer").classList.remove("active");
@@ -359,7 +403,9 @@ function sortFiles(){
   numeric:true,sensitivity:"base"
  }));
 }
+
 $("chooseZip").onclick=()=>$("zipInput").click();
+
 $("zipInput").onchange=async()=>{
  const selected=$("zipInput").files?.[0];
  if(!selected)return;
@@ -391,9 +437,10 @@ $("zipInput").onchange=async()=>{
   toast("Помилка читання ZIP. Переконайся, що архів повністю завантажений на телефон.");
  }
 };
+
 function send(data){
  if(conn&&conn.open){
-  try{conn.send(data)}catch(e){console.error(e)}
+  try{conn.send(data)}catch(e){console.error("Data send error",e)}
  }
 }
 function stopMedia(){
@@ -426,7 +473,7 @@ function startHearts(){
   el.style.animationDuration=(5+Math.random()*5)+"s";
   $("kissLayer").appendChild(el);
   setTimeout(()=>el.remove(),10500);
- },5000);
+ },3000);
 }
 function kiss(){
  const el=document.createElement("div");
@@ -512,11 +559,10 @@ async function play(name,remote=false){
   if(token!==playbackToken)return;
   if(!blob||!blob.size)throw new Error("Файл порожній або пошкоджений");
   if(host&&!remote)send({type:"show",name});
+
   if(videoFile(name)){
    const video=$("video");
    currentUrl=URL.createObjectURL(blob);
-
-   /* ЗВУК УВІМКНЕНО ЗА ЗАМОВЧУВАННЯМ */
    video.muted=false;
    video.defaultMuted=false;
    video.volume=1;
@@ -524,7 +570,6 @@ async function play(name,remote=false){
    video.controls=true;
    video.style.display="block";
    video.src=currentUrl;
-
    video.onended=()=>{if(host)playFileAt(currentIndex+1)};
    video.onerror=()=>{
     $("caption").textContent="Не вдалося відтворити відео. Можливо, Safari не підтримує його кодек.";
@@ -537,17 +582,13 @@ async function play(name,remote=false){
      lastSync=Date.now();send({type:"sync",time:video.currentTime});
     }
    };
-   video.oncanplay=async()=>{
-    if(token!==playbackToken)return;
-    try{
-     video.muted=false;
-     video.volume=1;
-     await video.play();
-    }catch(e){
-     /* Safari може вимагати натискання Play на самому відео.
-        Повідомлення про вимкнений звук більше не показується. */
-     console.log("Автоматичне відтворення заблоковано браузером. Використай кнопку Play на відео.",e);
-    }
+   let attempted=false;
+   video.oncanplay=()=>{
+    if(token!==playbackToken||attempted)return;
+    attempted=true;
+    video.muted=false;
+    video.volume=1;
+    video.play().catch(()=>{});
    };
    video.load();
   }else{
@@ -577,7 +618,7 @@ async function play(name,remote=false){
  }
 }
 
-/* ПРИВІТАННЯ ЗАВЖДИ ПЕРШЕ: І В КІМНАТІ, І В ТЕСТІ */
+/* ПРИВІТАННЯ ЗАВЖДИ ПЕРШЕ */
 function beginMemories(){
  if(greetingStarted)return;
  greetingStarted=true;
@@ -591,21 +632,50 @@ $("greetingStart").onclick=()=>{
  beginMemories();
 };
 
-/* ТЕСТОВИЙ ПЕРЕГЛЯД: СПОЧАТКУ ПОВНИЙ ТЕКСТ */
+/* ТЕСТОВИЙ ПЕРЕГЛЯД */
 $("solo").onclick=()=>{
  if(!files.length)return;
  mode="solo";host=true;connected=false;currentIndex=0;
  showGreeting();
 };
 
-/* КІМНАТА */
+/* АУДІО: ПРИЙМАННЯ ТА ВІДПРАВЛЕННЯ */
+function attachRemoteAudio(stream){
+ const audio=$("remoteAudio");
+ if(audio.srcObject!==stream){
+  audio.srcObject=stream;
+ }
+ audio.autoplay=true;
+ audio.playsInline=true;
+ audio.muted=false;
+ audio.volume=1;
+ const playPromise=audio.play();
+ if(playPromise&&typeof playPromise.catch==="function"){
+  playPromise.catch(error=>{
+   console.log("Браузер очікує взаємодії користувача для відтворення віддаленого звуку.",error);
+  });
+ }
+}
+function registerCall(call){
+ if(!call)return;
+ activeCalls.add(call);
+ call.on("stream",stream=>attachRemoteAudio(stream));
+ call.on("close",()=>activeCalls.delete(call));
+ call.on("error",error=>{
+  activeCalls.delete(call);
+  console.error("Audio call error:",error);
+ });
+}
 function setupPeerEvents(){
  peer.on("call",call=>{
-  call.answer(localStream||undefined);
-  call.on("stream",stream=>{
-   $("remoteAudio").srcObject=stream;
-   $("remoteAudio").play().catch(()=>{});
-  });
+  try{
+   /* Якщо власний мікрофон уже ввімкнений, віддаємо його у відповідь.
+      Якщо ні, приймаємо дзвінок без вихідного аудіо. */
+   call.answer(localStream||undefined);
+   registerCall(call);
+  }catch(error){
+   console.error("Incoming call error:",error);
+  }
  });
 }
 function attach(connection){
@@ -629,10 +699,7 @@ function attach(connection){
   }
   if(data.type==="show"&&!host)play(data.name,true);
   if(data.type==="greeting"&&!host)showGreeting();
-
-  /* ТЕПЕР ОБИДВА МОЖУТЬ НАТИСНУТИ КНОПКУ ПОЧАТКУ */
   if(data.type==="beginMemories"&&!greetingStarted)beginMemories();
-
   if(data.type==="pause"&&!host)pausePlayback(false);
   if(data.type==="resume"&&!host)resumePlayback(false);
   if(data.type==="next"&&!host)playFileAt(data.index);
@@ -652,6 +719,8 @@ function attach(connection){
   $("connection").textContent="Помилка з'єднання: "+e;
  });
 }
+
+/* СТВОРЕННЯ КІМНАТИ */
 $("create").onclick=()=>{
  if(!files.length)return;
  host=true;mode="room";
@@ -678,6 +747,8 @@ $("create").onclick=()=>{
  });
  setupPeerEvents();
 };
+
+/* ПРИЄДНАННЯ ДО КІМНАТИ */
 $("join").onclick=()=>{
  if(!files.length)return;
  room=$("codeInput").value.trim();
@@ -706,6 +777,8 @@ $("start").onclick=()=>{
  send({type:"greeting"});
  showGreeting();
 };
+
+/* ПАУЗА ТА ПЕРЕМИКАННЯ */
 function pausePlayback(sendOther=true){
  if(paused)return;
  paused=true;
@@ -722,6 +795,7 @@ function resumePlayback(sendOther=true){
  paused=false;$("pause").textContent="Ⅱ ПАУЗА";
  if($("video").style.display==="block"){
   $("video").muted=false;
+  $("video").volume=1;
   $("video").play().catch(()=>{});
  }else if(host){
   startPhotoTimer();
@@ -742,41 +816,77 @@ $("next").onclick=()=>{
  if(mode==="room")send({type:"next",index:currentIndex+1});
  playFileAt(currentIndex+1);
 };
+
+/* МІКРОФОН */
 async function startCall(){
  if(!peer||!conn||!conn.open||!localStream)return;
+ if(outgoingCall)return;
  try{
   const call=peer.call(conn.peer,localStream);
-  if(call){
-   call.on("stream",stream=>{
-    $("remoteAudio").srcObject=stream;
-    $("remoteAudio").play().catch(()=>{});
-   });
-  }
- }catch(e){console.error("Call error",e)}
+  if(!call)return;
+  outgoingCall=call;
+  registerCall(call);
+  call.on("close",()=>{
+   if(outgoingCall===call)outgoingCall=null;
+  });
+  call.on("error",error=>{
+   if(outgoingCall===call)outgoingCall=null;
+   console.error("Outgoing audio call error:",error);
+  });
+ }catch(error){
+  outgoingCall=null;
+  console.error("Call error",error);
+  toast("Не вдалося підключити мікрофон до кімнати.");
+ }
+}
+async function enableMicrophone(){
+ if(!navigator.mediaDevices?.getUserMedia){
+  throw new Error("Мікрофон недоступний. Відкрий сайт через HTTPS.");
+ }
+ if(!localStream){
+  localStream=await navigator.mediaDevices.getUserMedia({
+   audio:{
+    echoCancellation:true,
+    noiseSuppression:true,
+    autoGainControl:true
+   },
+   video:false
+  });
+ }
+ const tracks=localStream.getAudioTracks();
+ if(!tracks.length)throw new Error("Браузер не надав аудіодоріжку мікрофона.");
+ tracks.forEach(track=>track.enabled=true);
+ if(mode==="room"&&connected)await startCall();
+ $("mic").textContent="🎙 МІКРОФОН УВІМКНЕНО";
+}
+function disableMicrophone(){
+ if(localStream){
+  localStream.getAudioTracks().forEach(track=>track.enabled=false);
+ }
+ $("mic").textContent="🔇 МІКРОФОН ВИМКНЕНО";
 }
 $("mic").onclick=async()=>{
  try{
-  if(!navigator.mediaDevices?.getUserMedia)
-   throw new Error("Мікрофон недоступний. Відкрий сайт через HTTPS.");
-  if(!localStream){
-   localStream=await navigator.mediaDevices.getUserMedia({
-    audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},
-    video:false
-   });
-   $("mic").textContent="🎙 МІКРОФОН УВІМКНЕНО";
-   if(mode==="room"&&connected)startCall();
-   toast("Мікрофон увімкнено ❤️");
+  const track=localStream?.getAudioTracks()?.[0];
+  if(track&&track.enabled){
+   disableMicrophone();
+   toast("Мікрофон вимкнено");
   }else{
-   const track=localStream.getAudioTracks()[0];
-   track.enabled=!track.enabled;
-   $("mic").textContent=track.enabled?"🎙 МІКРОФОН УВІМКНЕНО":"🔇 МІКРОФОН ВИМКНЕНО";
+   await enableMicrophone();
+   toast("Мікрофон увімкнено ❤️");
   }
- }catch(error){toast("Мікрофон: "+error.message)}
+ }catch(error){
+  console.error("Microphone error:",error);
+  toast("Мікрофон: "+(error?.message||"невідома помилка"));
+ }
 };
+
+/* ВИХІД І ПОВТОРНИЙ ПЕРЕГЛЯД */
 $("exit").onclick=()=>{stopMedia();show("home")};
 $("back").onclick=()=>{
  if(peer){try{peer.destroy()}catch(e){}}
- peer=null;conn=null;connected=false;show("home");
+ peer=null;conn=null;connected=false;outgoingCall=null;activeCalls.clear();
+ show("home");
 };
 $("again").onclick=()=>{
  currentIndex=0;
@@ -787,6 +897,7 @@ $("again").onclick=()=>{
  }else show("home");
 };
 $("homeAgain").onclick=()=>{stopMedia();show("home")};
+
 window.addEventListener("beforeunload",()=>{
  stopMedia();
  if(zipReader){try{zipReader.close()}catch(e){}}
