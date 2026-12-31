@@ -175,41 +175,77 @@ p{color:#f4d4e7;line-height:1.6}
 import Peer from "https://esm.sh/peerjs@1.5.4";
 import {ZipReader,BlobReader,BlobWriter} from "https://cdn.jsdelivr.net/npm/@zip.js/zip.js@2.7.57/+esm";
 
+/* WebRTC: STUN + TURN для телефонів у різних мережах */
+const PEER_CONFIG={
+ debug:1,
+ config:{
+  iceServers:[
+   {urls:"stun:stun.l.google.com:19302"},
+   {urls:"stun:stun.cloudflare.com:3478"},
+   {
+    urls:[
+     "turn:openrelay.metered.ca:80",
+     "turn:openrelay.metered.ca:443",
+     "turn:openrelay.metered.ca:443?transport=tcp"
+    ],
+    username:"openrelayproject",
+    credential:"openrelayproject"
+   }
+  ],
+  iceCandidatePoolSize:10
+ }
+};
+
 const $=id=>document.getElementById(id);
 let zipReader=null,files=[],fileMap=new Map(),remoteFiles=[];
 let peer=null,conn=null,room="",host=false,connected=false,mode="solo";
 let currentIndex=0,currentUrl=null,timer=null,remaining=5000,photoStarted=0;
 let paused=false,localStream=null,lastSync=0,playbackToken=0,toastTimer=null,heartTimer=null;
 let greetingStarted=false,outgoingCall=null,activeCalls=new Set();
-let transferBusy=false,transferWaiters=new Map(),incomingTransfer=null;
+let transferWaiters=new Map(),incomingTransfer=null;
+let transferQueue=Promise.resolve();
 const CHUNK=48*1024,WINDOW=4;
-const wait=(ms)=>new Promise(r=>setTimeout(r,ms));
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 function toast(message){
- $("toast").textContent=message;$("toast").classList.add("show");
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3500);
+ $("toast").textContent=message;
+ $("toast").classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3500);
 }
+
 (function ambientHearts(){
  const symbols=["♡","♥","💕","💗","✨","💖"];
  setInterval(()=>{
-  const el=document.createElement("span");el.className="ambient-heart";
+  const el=document.createElement("span");
+  el.className="ambient-heart";
   el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  el.style.left=Math.random()*100+"%";el.style.fontSize=12+Math.random()*19+"px";
+  el.style.left=Math.random()*100+"%";
+  el.style.fontSize=12+Math.random()*19+"px";
   el.style.setProperty("--drift",Math.random()*100-50+"px");
   el.style.animationDuration=9+Math.random()*9+"s";
-  $("ambientHearts").appendChild(el);setTimeout(()=>el.remove(),19000);
+  $("ambientHearts").appendChild(el);
+  setTimeout(()=>el.remove(),19000);
  },850);
 })();
+
 function show(id){
  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
- $("viewer").classList.remove("active");$("greeting").classList.remove("active");
+ $("viewer").classList.remove("active");
+ $("greeting").classList.remove("active");
  if(id)$(id).classList.add("active");
 }
+
 function showGreeting(){
- stopMedia();$("viewer").classList.remove("active");
+ stopMedia();
+ $("viewer").classList.remove("active");
  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
- $("greeting").classList.add("active");$("greeting").scrollTop=0;greetingStarted=false;
+ $("greeting").classList.add("active");
+ $("greeting").scrollTop=0;
+ greetingStarted=false;
 }
+
 function isMacJunk(name){
  const p=String(name||"").replace(/\\/g,"/").split("/").filter(Boolean);
  if(!p.length||p.some(x=>x.toUpperCase()==="__MACOSX"))return true;
@@ -223,12 +259,16 @@ function mime(n){
  return {jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",heic:"image/heic",heif:"image/heif",avif:"image/avif",bmp:"image/bmp",mp4:"video/mp4",m4v:"video/mp4",webm:"video/webm",mov:"video/quicktime","3gp":"video/3gpp"}[e]||"application/octet-stream";
 }
 function sortFiles(){files.sort((a,b)=>a.filename.localeCompare(b.filename,undefined,{numeric:true,sensitivity:"base"}))}
+
 $("chooseZip").onclick=()=>$("zipInput").click();
 
 $("zipInput").onchange=async()=>{
- const selected=$("zipInput").files?.[0];if(!selected)return;
- files=[];fileMap.clear();$("solo").disabled=$("create").disabled=true;
- $("zipStatus").textContent="Відкриваємо архів...";show("loading");
+ const selected=$("zipInput").files?.[0];
+ if(!selected)return;
+ files=[];fileMap.clear();
+ $("solo").disabled=$("create").disabled=true;
+ $("zipStatus").textContent="Відкриваємо архів...";
+ show("loading");
  $("loadingText").textContent="Перевіряємо ZIP. Великий архів може потребувати часу.";
  try{
   if(zipReader){try{await zipReader.close()}catch(e){}}
@@ -236,197 +276,364 @@ $("zipInput").onchange=async()=>{
   const entries=await zipReader.getEntries();
   files=entries.filter(e=>!e.directory&&!isMacJunk(e.filename)&&(imageFile(e.filename)||videoFile(e.filename)));
   if(!files.length)throw new Error("У ZIP не знайдено фото або відео.");
-  sortFiles();files.forEach(e=>fileMap.set(e.filename,e));
+  sortFiles();
+  files.forEach(e=>fileMap.set(e.filename,e));
   $("zipStatus").textContent="❤️ Знайдено "+files.length+" файлів · "+(selected.size/1024/1024).toFixed(1)+" МБ";
   $("solo").disabled=$("create").disabled=false;
-  $("loadingText").textContent="Наші спогади готові ❤️";setTimeout(()=>show("home"),500);
+  $("loadingText").textContent="Наші спогади готові ❤️";
+  setTimeout(()=>show("home"),500);
  }catch(error){
-  console.error(error);$("zipStatus").textContent="Помилка архіву: "+error.message;show("home");toast("Не вдалося прочитати ZIP.");
+  console.error(error);
+  $("zipStatus").textContent="Помилка архіву: "+error.message;
+  show("home");
+  toast("Не вдалося прочитати ZIP.");
  }
 };
 
 function send(data){
- if(conn&&conn.open){try{conn.send(data);return true}catch(e){console.error(e)}}
+ if(conn&&conn.open){
+  try{conn.send(data);return true}
+  catch(e){console.error("Send error:",e)}
+ }
  return false;
 }
+
 function stopMedia(){
- playbackToken++;clearTimeout(timer);$("video").pause();
- $("video").onended=null;$("video").onerror=null;$("video").ontimeupdate=null;$("video").oncanplay=null;
- $("video").removeAttribute("src");$("video").load();$("video").style.display="none";
- $("photo").removeAttribute("src");$("photo").style.display="none";
+ playbackToken++;
+ clearTimeout(timer);
+ $("video").pause();
+ $("video").onended=null;
+ $("video").onerror=null;
+ $("video").ontimeupdate=null;
+ $("video").oncanplay=null;
+ $("video").removeAttribute("src");
+ $("video").load();
+ $("video").style.display="none";
+ $("photo").removeAttribute("src");
+ $("photo").style.display="none";
  if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null}
- clearInterval(heartTimer);$("kissLayer").innerHTML="";
+ clearInterval(heartTimer);
+ $("kissLayer").innerHTML="";
 }
+
 function startHearts(){
  clearInterval(heartTimer);
  const symbols=["♡","♥","💕","💗","💖","✨"];
  heartTimer=setInterval(()=>{
   if(!$("viewer").classList.contains("active"))return;
-  const el=document.createElement("span");el.className="floating-heart";
+  const el=document.createElement("span");
+  el.className="floating-heart";
   el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-  el.style.left=Math.random()*100+"%";el.style.fontSize=15+Math.random()*23+"px";
-  el.style.animationDuration=5+Math.random()*5+"s";$("kissLayer").appendChild(el);
+  el.style.left=Math.random()*100+"%";
+  el.style.fontSize=15+Math.random()*23+"px";
+  el.style.animationDuration=5+Math.random()*5+"s";
+  $("kissLayer").appendChild(el);
   setTimeout(()=>el.remove(),10500);
  },3000);
 }
+
 function kiss(){
- const el=document.createElement("div");el.className="kiss";
+ const el=document.createElement("div");
+ el.className="kiss";
  el.textContent=["💋","😘","❤️","💕"][Math.floor(Math.random()*4)];
- $("kissLayer").appendChild(el);setTimeout(()=>el.remove(),1800);
+ $("kissLayer").appendChild(el);
+ setTimeout(()=>el.remove(),1800);
 }
-async function getBlob(entry){return await entry.getData(new BlobWriter(mime(entry.filename)),{useWebWorkers:false})}
+
+async function getBlob(entry){
+ return await entry.getData(new BlobWriter(mime(entry.filename)),{useWebWorkers:false});
+}
+
 function waitImage(img,url){
  return new Promise((resolve,reject)=>{
   const clean=()=>{img.onload=null;img.onerror=null};
-  img.onload=()=>{clean();resolve()};img.onerror=()=>{clean();reject(new Error("Браузер не зміг відкрити зображення"))};img.src=url;
+  img.onload=()=>{clean();resolve()};
+  img.onerror=()=>{clean();reject(new Error("Браузер не зміг відкрити зображення"))};
+  img.src=url;
  });
 }
+
 async function displayBlob(name,blob,token){
  if(token!==playbackToken)return;
  if(!blob||!blob.size)throw new Error("Отриманий файл порожній.");
- $("viewer").classList.add("active");$("greeting").classList.remove("active");
- $("barFill").style.width="0%";$("caption").textContent="Кожен спогад — частинка нашої історії ❤️";
- updateCounter();startHearts();
+ $("viewer").classList.add("active");
+ $("greeting").classList.remove("active");
+ $("barFill").style.width="0%";
+ $("caption").textContent="Кожен спогад — частинка нашої історії ❤️";
+ updateCounter();
+ startHearts();
+
  if(videoFile(name)){
-  const v=$("video");currentUrl=URL.createObjectURL(blob);
-  v.muted=false;v.defaultMuted=false;v.volume=1;v.playsInline=true;v.controls=true;
-  v.style.display="block";v.src=currentUrl;
+  const v=$("video");
+  currentUrl=URL.createObjectURL(blob);
+  v.muted=false;v.defaultMuted=false;v.volume=1;
+  v.playsInline=true;v.controls=true;
+  v.style.display="block";
+  v.src=currentUrl;
   v.onended=()=>{if(host)playFileAt(currentIndex+1)};
   v.onerror=()=>{$("caption").textContent="Це відео не підтримується браузером."};
   v.ontimeupdate=()=>{
    if(!v.duration)return;
    $("barFill").style.width=v.currentTime/v.duration*100+"%";
-   if(host&&connected&&Date.now()-lastSync>1800){lastSync=Date.now();send({type:"sync",time:v.currentTime})}
+   if(host&&connected&&Date.now()-lastSync>1800){
+    lastSync=Date.now();
+    send({type:"sync",time:v.currentTime});
+   }
   };
-  v.oncanplay=()=>{v.play().catch(()=>{})};v.load();
+  v.oncanplay=()=>{v.play().catch(()=>toast("Натисни Play на відео, якщо воно не запускається автоматично."))};
+  v.load();
  }else{
-  let display=blob;const ext=name.split(".").pop().toLowerCase();
+  let display=blob;
+  const ext=name.split(".").pop().toLowerCase();
   if(ext==="heic"||ext==="heif"){
-   try{const m=await import("https://esm.sh/heic2any@0.0.4");const x=await m.default({blob,toType:"image/jpeg",quality:.9});display=Array.isArray(x)?x[0]:x}
-   catch(e){throw new Error("Не вдалося конвертувати HEIC: "+e.message)}
+   try{
+    const m=await import("https://esm.sh/heic2any@0.0.4");
+    const x=await m.default({blob,toType:"image/jpeg",quality:.9});
+    display=Array.isArray(x)?x[0]:x;
+   }catch(e){throw new Error("Не вдалося конвертувати HEIC: "+e.message)}
   }
   const url=URL.createObjectURL(display);
-  try{await waitImage($("photo"),url)}catch(e){URL.revokeObjectURL(url);throw e}
+  try{await waitImage($("photo"),url)}
+  catch(e){URL.revokeObjectURL(url);throw e}
   if(token!==playbackToken){URL.revokeObjectURL(url);return}
-  currentUrl=url;$("photo").style.display="block";remaining=/\.gif$/i.test(name)?8000:5000;kiss();
+  currentUrl=url;
+  $("photo").style.display="block";
+  remaining=/\.gif$/i.test(name)?8000:5000;
+  kiss();
   if(host)startPhotoTimer();
  }
 }
+
 function updateCounter(){
  const count=host?files.length:remoteFiles.length;
  $("counter").textContent=(currentIndex+1)+" / "+count;
 }
+
 function startPhotoTimer(){
- clearTimeout(timer);photoStarted=Date.now();
+ clearTimeout(timer);
+ photoStarted=Date.now();
  timer=setTimeout(()=>{if(!paused&&host)playFileAt(currentIndex+1)},remaining);
 }
+
 async function playFileAt(index){
  if(!files.length)return;
- if(index>=files.length){stopMedia();show("final");if(host)send({type:"finished"});return}
- currentIndex=index;await play(files[index].filename,false);
+ if(index>=files.length){
+  stopMedia();show("final");
+  if(host)send({type:"finished"});
+  return;
+ }
+ currentIndex=index;
+ await play(files[index].filename,false);
 }
+
 async function play(name,remote=false){
  const entry=fileMap.get(name);
  if(!entry){toast("Файл не знайдено: "+name);return}
- stopMedia();const token=playbackToken;currentIndex=files.findIndex(f=>f.filename===name);
- paused=false;remaining=5000;$("pause").textContent="Ⅱ ПАУЗА";
- $("viewer").classList.add("active");$("greeting").classList.remove("active");
- $("barFill").style.width="0%";updateCounter();startHearts();
+ stopMedia();
+ const token=playbackToken;
+ currentIndex=files.findIndex(f=>f.filename===name);
+ paused=false;remaining=5000;
+ $("pause").textContent="Ⅱ ПАУЗА";
+ $("viewer").classList.add("active");
+ $("greeting").classList.remove("active");
+ $("barFill").style.width="0%";
+ updateCounter();
+ startHearts();
+
  try{
-  const blob=await getBlob(entry);if(token!==playbackToken)return;
-  if(host&&!remote){
+  const blob=await getBlob(entry);
+  if(token!==playbackToken)return;
+
+  if(host&&!remote&&mode==="room"){
    send({type:"show",name,index:currentIndex});
-   sendFile(name);
+   queueFileTransfer(name);
   }
+
   await displayBlob(name,blob,token);
+
   if(host&&!videoFile(name)){
    const update=()=>{
     if(token!==playbackToken||paused)return;
     const elapsed=Date.now()-photoStarted;
     $("barFill").style.width=Math.min(100,elapsed/remaining*100)+"%";
     if(elapsed<remaining)requestAnimationFrame(update);
-   };requestAnimationFrame(update);
+   };
+   requestAnimationFrame(update);
   }
  }catch(error){
-  console.error(error);$("caption").textContent="Не вдалося відкрити: "+name;toast(error.message||"Помилка читання");
+  console.error(error);
+  $("caption").textContent="Не вдалося відкрити: "+name;
+  toast(error.message||"Помилка читання");
   if(host)setTimeout(()=>playFileAt(currentIndex+1),1400);
  }
 }
 
-/* ПЕРЕДАЧА ФАЙЛІВ: ГОСПОДАР -> ЛІЗА */
-function waitForAck(id,part){
+/* ПЕРЕДАЧА ФАЙЛІВ З ПІДТВЕРДЖЕННЯМ */
+function waitForSignal(key,timeoutMs=45000){
  return new Promise((resolve,reject)=>{
-  const key=id+":"+part;
-  const timeout=setTimeout(()=>{transferWaiters.delete(key);reject(new Error("Тайм-аут передачі файла"))},30000);
-  transferWaiters.set(key,()=>{clearTimeout(timeout);transferWaiters.delete(key);resolve()});
+  const timeout=setTimeout(()=>{
+   transferWaiters.delete(key);
+   reject(new Error("Тайм-аут передачі файла. Перевірте інтернет."));
+  },timeoutMs);
+  transferWaiters.set(key,()=>{
+   clearTimeout(timeout);
+   transferWaiters.delete(key);
+   resolve();
+  });
  });
 }
+
 function receiveAck(data){
- const key=data.id+":"+data.part;
- const fn=transferWaiters.get(key);if(fn)fn();
+ const fn=transferWaiters.get(data.id+":"+data.part);
+ if(fn)fn();
 }
-async function sendFile(name){
- if(!host||!conn?.open||transferBusy)return;
- const entry=fileMap.get(name);if(!entry)return;
- transferBusy=true;
- const id=String(Date.now())+"-"+Math.random().toString(36).slice(2);
+function receiveDone(data){
+ const fn=transferWaiters.get(data.id+":done");
+ if(fn)fn();
+}
+
+function queueFileTransfer(name){
+ transferQueue=transferQueue
+  .then(()=>sendFileNow(name))
+  .catch(error=>{
+   console.error("Transfer queue:",error);
+   toast("Не вдалося передати спогад: "+error.message);
+  });
+}
+
+async function sendFileNow(name){
+ if(!host||!conn?.open)return;
+ const entry=fileMap.get(name);
+ if(!entry)return;
+
+ const id=Date.now()+"-"+Math.random().toString(36).slice(2);
+ $("transferStatus").textContent="Готуємо файл для Лізи…";
+
  try{
   const blob=await getBlob(entry);
+  if(!conn?.open)throw new Error("З'єднання втрачено.");
+
   send({type:"fileStart",id,name,size:blob.size,mime:mime(name)});
   $("transferStatus").textContent="Передаємо Лізі: "+name;
+
   let part=0;
+  let lastAck=-1;
+
   for(let offset=0;offset<blob.size;offset+=CHUNK){
+   if(!conn?.open)throw new Error("З'єднання втрачено під час передачі.");
+
    const chunk=blob.slice(offset,Math.min(offset+CHUNK,blob.size));
    const buffer=await chunk.arrayBuffer();
-   send({type:"fileChunk",id,part,buffer});
-   if((part+1)%WINDOW===0||offset+CHUNK>=blob.size){
-    await waitForAck(id,part);
+
+   if(!send({type:"fileChunk",id,part,buffer})){
+    throw new Error("Не вдалося відправити частину файла.");
    }
+
+   const isWindowEnd=(part+1)%WINDOW===0;
+   const isLast=offset+CHUNK>=blob.size;
+
+   if(isWindowEnd){
+    await waitForSignal(id+":"+part);
+    lastAck=part;
+   }
+
    part++;
+   $("transferStatus").textContent="Надсилаємо "+name+" · "+Math.min(100,Math.round(offset/blob.size*100))+"%";
   }
+
+  /* Спочатку fileEnd, потім очікуємо фінальне підтвердження.
+     Це усуває зависання на файлах, де залишилося 1–3 частини. */
   send({type:"fileEnd",id,parts:part});
-  $("transferStatus").textContent="Спогад передано ❤️";
+  await waitForSignal(id+":done",60000);
+
+  $("transferStatus").textContent="Спогад передано Лізі ❤️";
  }catch(e){
-  console.error("Transfer error",e);toast("Помилка передачі: "+e.message);
+  console.error("Transfer error:",e);
   send({type:"fileError",message:e.message});
- }finally{transferBusy=false}
+  throw e;
+ }
 }
+
 function handleIncomingFile(data){
  if(data.type==="fileStart"){
-  incomingTransfer={id:data.id,name:data.name,size:data.size,mime:data.mime,chunks:[],received:0,part:0};
+  incomingTransfer={
+   id:data.id,name:data.name,size:data.size,mime:data.mime,
+   chunks:[],received:0,part:0
+  };
   $("caption").textContent="Завантажуємо спогад із телефона Котіка…";
   $("transferStatus").textContent="Отримуємо "+data.name;
+  return;
  }
+
  if(data.type==="fileChunk"&&incomingTransfer&&data.id===incomingTransfer.id){
-  const bytes=data.buffer instanceof ArrayBuffer?data.buffer:data.buffer?.buffer;
-  if(bytes){
-   incomingTransfer.chunks.push(bytes);incomingTransfer.received+=bytes.byteLength;
-   incomingTransfer.part++;
-   if(incomingTransfer.part%WINDOW===0){
-    send({type:"fileAck",id:data.id,part:data.part});
-   }
-   $("transferStatus").textContent="Отримано "+(incomingTransfer.received/1024/1024).toFixed(1)+" / "+(incomingTransfer.size/1024/1024).toFixed(1)+" МБ";
+  let bytes=data.buffer;
+  if(bytes instanceof Blob){
+   bytes.arrayBuffer().then(buffer=>acceptChunk(data,buffer));
+   return;
   }
+  if(bytes instanceof ArrayBuffer){
+   acceptChunk(data,bytes);
+   return;
+  }
+  if(ArrayBuffer.isView(bytes)){
+   acceptChunk(data,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
+   return;
+  }
+  toast("Отримано невідомий формат частини файла.");
+  return;
  }
+
  if(data.type==="fileEnd"&&incomingTransfer&&data.id===incomingTransfer.id){
   const t=incomingTransfer;
-  if(t.part%WINDOW!==0&&t.part>0)send({type:"fileAck",id:t.id,part:t.part-1});
-  const blob=new Blob(t.chunks,{type:t.mime});incomingTransfer=null;
-  if(blob.size!==t.size){toast("Файл передався не повністю. Спробуйте ще раз.");return}
+  const blob=new Blob(t.chunks,{type:t.mime});
+  incomingTransfer=null;
+
+  if(blob.size!==t.size){
+   toast("Файл передався не повністю. Спробуйте ще раз.");
+   send({type:"fileError",message:"Розмір отриманого файла не збігається."});
+   return;
+  }
+
+  /* Фінальний ACK надсилається тільки після отримання всіх частин. */
+  if(t.part>0)send({type:"fileAck",id:t.id,part:t.part-1});
+  send({type:"fileDone",id:t.id});
   displayReceivedFile(t.name,blob);
  }
 }
+
+function acceptChunk(data,bytes){
+ if(!incomingTransfer||data.id!==incomingTransfer.id)return;
+
+ incomingTransfer.chunks.push(bytes);
+ incomingTransfer.received+=bytes.byteLength;
+ incomingTransfer.part++;
+
+ if(incomingTransfer.part%WINDOW===0){
+  send({type:"fileAck",id:data.id,part:data.part});
+ }
+
+ const total=incomingTransfer.size||1;
+ $("transferStatus").textContent=
+  "Отримано "+(incomingTransfer.received/1024/1024).toFixed(1)+
+  " / "+(total/1024/1024).toFixed(1)+" МБ";
+}
+
 async function displayReceivedFile(name,blob){
  const token=playbackToken;
  try{
   await displayBlob(name,blob,token);
   $("transferStatus").textContent="Спогад готовий ❤️";
- }catch(e){console.error(e);toast("Не вдалося відкрити файл: "+e.message)}
+ }catch(e){
+  console.error(e);
+  toast("Не вдалося відкрити файл: "+e.message);
+ }
 }
 
 /* ПРИВІТАННЯ */
 function beginMemories(){
- if(greetingStarted)return;greetingStarted=true;$("greeting").classList.remove("active");
+ if(greetingStarted)return;
+ greetingStarted=true;
+ $("greeting").classList.remove("active");
  if(host)playFileAt(0);
 }
 $("greetingStart").onclick=()=>{
@@ -435,208 +642,410 @@ $("greetingStart").onclick=()=>{
  beginMemories();
 };
 
-/* ТЕСТ */
-$("solo").onclick=()=>{if(!files.length)return;mode="solo";host=true;connected=false;currentIndex=0;showGreeting()};
+/* ТЕСТОВИЙ ПЕРЕГЛЯД */
+$("solo").onclick=()=>{
+ if(!files.length)return;
+ mode="solo";host=true;connected=false;currentIndex=0;
+ showGreeting();
+};
 
 /* АУДІО */
 function attachRemoteAudio(stream){
- const a=$("remoteAudio");if(a.srcObject!==stream)a.srcObject=stream;
- a.autoplay=true;a.playsInline=true;a.muted=false;a.volume=1;a.play().catch(()=>{});
+ const a=$("remoteAudio");
+ if(a.srcObject!==stream)a.srcObject=stream;
+ a.autoplay=true;a.playsInline=true;a.muted=false;a.volume=1;
+ a.play().catch(()=>toast("Для звуку торкнися екрана телефона."));
 }
+
 function registerCall(call){
- if(!call)return;activeCalls.add(call);
+ if(!call)return;
+ activeCalls.add(call);
  call.on("stream",attachRemoteAudio);
  call.on("close",()=>activeCalls.delete(call));
  call.on("error",e=>{activeCalls.delete(call);console.error(e)});
 }
+
 function setupPeerEvents(){
- peer.on("call",call=>{try{call.answer(localStream||undefined);registerCall(call)}catch(e){console.error(e)}});
+ peer.on("call",call=>{
+  try{
+   call.answer(localStream||undefined);
+   registerCall(call);
+  }catch(e){console.error(e)}
+ });
 }
+
+function startCall(){
+ if(!peer||!conn?.open||!localStream||outgoingCall)return;
+ try{
+  const call=peer.call(conn.peer,localStream);
+  if(!call)return;
+  outgoingCall=call;
+  registerCall(call);
+  call.on("close",()=>{if(outgoingCall===call)outgoingCall=null});
+  call.on("error",e=>{
+   if(outgoingCall===call)outgoingCall=null;
+   console.error(e);
+  });
+ }catch(e){
+  outgoingCall=null;
+  console.error(e);
+  toast("Не вдалося підключити мікрофон.");
+ }
+}
+
+/* ПІДКЛЮЧЕННЯ ТА ОБРОБКА ПОВІДОМЛЕНЬ */
 function attach(connection){
  conn=connection;
  connection.on("open",()=>{
-  connected=true;$("connection").textContent="❤️ Ви з Лізою з'єднані!";
-  $("start").disabled=!host;$("copy").disabled=false;
+  connected=true;
+  $("connection").textContent="❤️ Ви з Лізою з'єднані!";
+  $("start").disabled=!host;
+  $("copy").disabled=false;
+
   if(host){
-   send({type:"manifest",files:files.map(f=>({name:f.filename,size:f.uncompressedSize||0}))});
+   send({
+    type:"manifest",
+    files:files.map(f=>({name:f.filename,size:f.uncompressedSize||0}))
+   });
   }
-  send({type:"hello"});toast("З'єднання встановлено ❤️");
+
+  send({type:"hello"});
+  toast("З'єднання встановлено ❤️");
   if(localStream)startCall();
  });
+
  connection.on("data",data=>{
   if(!data||!data.type)return;
+
   if(data.type==="hello"){
-   connected=true;$("connection").textContent="❤️ Ви з Лізою з'єднані!";
+   connected=true;
+   $("connection").textContent="❤️ Ви з Лізою з'єднані!";
    $("start").disabled=!host;
-   if(host)send({type:"manifest",files:files.map(f=>({name:f.filename,size:f.uncompressedSize||0}))});
+   if(host){
+    send({
+     type:"manifest",
+     files:files.map(f=>({name:f.filename,size:f.uncompressedSize||0}))
+    });
+   }
    if(localStream)startCall();
   }
+
   if(data.type==="manifest"&&!host){
    remoteFiles=data.files||[];
    $("counter").textContent="Готові "+remoteFiles.length+" спогадів";
    $("transferStatus").textContent="Підключено. Чекаємо на початок вечора ❤️";
   }
+
   if(data.type==="show"&&!host){
-   currentIndex=data.index||0;updateCounter();
-   stopMedia();$("viewer").classList.add("active");
+   currentIndex=data.index||0;
+   updateCounter();
+   stopMedia();
+   $("viewer").classList.add("active");
    $("caption").textContent="Очікуємо спогад із телефона Котіка…";
-   send({type:"requestFile",name:data.name});
+   /* Не надсилаємо requestFile: господар сам надсилає файл.
+      Це прибирає дубльовану передачу одного спогаду. */
   }
+
   if(data.type==="requestFile"&&host){
-   if(!transferBusy)sendFile(data.name);
-   else toast("Зачекай, попередній файл ще передається.");
+   queueFileTransfer(data.name);
   }
-  if(data.type==="fileStart"||data.type==="fileChunk"||data.type==="fileEnd")handleIncomingFile(data);
+
+  if(data.type==="fileStart"||data.type==="fileChunk"||data.type==="fileEnd"){
+   handleIncomingFile(data);
+  }
+
   if(data.type==="fileAck")receiveAck(data);
-  if(data.type==="fileError")toast("Помилка на пристрої Лізи: "+data.message);
+  if(data.type==="fileDone")receiveDone(data);
+
+  if(data.type==="fileError"){
+   toast("Помилка на пристрої Лізи: "+data.message);
+  }
+
   if(data.type==="greeting"&&!host)showGreeting();
   if(data.type==="beginMemories"&&!greetingStarted)beginMemories();
   if(data.type==="pause"&&!host)pausePlayback(false);
   if(data.type==="resume"&&!host)resumePlayback(false);
-  if(data.type==="next"&&!host)requestNextFile(data.index);
-  if(data.type==="sync"&&!host&&$("video").style.display==="block"){
-   const v=$("video");if(Math.abs(v.currentTime-data.time)>1.2)v.currentTime=data.time;
+
+  if(data.type==="next"&&!host){
+   currentIndex=data.index;
   }
-  if(data.type==="finished"&&!host){stopMedia();show("final")}
+
+  if(data.type==="sync"&&!host&&$("video").style.display==="block"){
+   const v=$("video");
+   if(Math.abs(v.currentTime-data.time)>1.2)v.currentTime=data.time;
+  }
+
+  if(data.type==="finished"&&!host){
+   stopMedia();
+   show("final");
+  }
  });
+
  connection.on("close",()=>{
-  connected=false;$("connection").textContent="З'єднання втрачено";
-  $("start").disabled=true;toast("Зв'язок із кімнатою перервано");
+  connected=false;
+  $("connection").textContent="З'єднання втрачено";
+  $("start").disabled=true;
+  toast("Зв'язок із кімнатою перервано.");
  });
- connection.on("error",e=>{$("connection").textContent="Помилка з'єднання: "+e});
-}
-function requestNextFile(index){
- const item=remoteFiles[index];
- if(!item){stopMedia();show("final");return}
- currentIndex=index;stopMedia();$("viewer").classList.add("active");
- $("caption").textContent="Завантажуємо наступний спогад…";
- send({type:"requestFile",name:item.name});
+
+ connection.on("error",e=>{
+  connected=false;
+  $("connection").textContent="Помилка з'єднання: "+(e?.message||e);
+  $("start").disabled=true;
+  toast("Помилка каналу зв'язку. Перевірте інтернет.");
+ });
 }
 
 /* СТВОРЕННЯ КІМНАТИ */
 $("create").onclick=()=>{
  if(!files.length)return;
- host=true;mode="room";$("start").disabled=true;$("copy").disabled=true;
+
+ if(peer){try{peer.destroy()}catch(e){}}
+ peer=null;conn=null;connected=false;
+ host=true;mode="room";
+ $("start").disabled=true;
+ $("copy").disabled=true;
  $("waitingTitle").textContent="Твоя кімната створюється...";
- $("waitingCode").textContent="...";$("connection").textContent="Підключаємо сервер...";
+ $("waitingCode").textContent="...";
+ $("connection").textContent="Підключаємося до сервера...";
+ $("transferStatus").textContent="";
  show("waiting");
+
  const candidate=String(Math.floor(100000+Math.random()*900000));
- peer=new Peer("vichnist-"+candidate);
+ peer=new Peer("vichnist-"+candidate,PEER_CONFIG);
+
  peer.on("open",()=>{
-  room=candidate;$("waitingCode").textContent=room;
+  room=candidate;
+  $("waitingCode").textContent=room;
   $("waitingTitle").textContent="Кімната готова ❤️";
   $("connection").textContent="Очікуємо на Лізу...";
   $("copy").disabled=false;
  });
+
  peer.on("connection",connection=>{
-  if(conn&&conn.open){connection.close();return}
+  if(conn&&conn.open){
+   connection.close();
+   return;
+  }
   attach(connection);
  });
- peer.on("error",error=>{$("connection").textContent="Помилка сервера: "+error.type});
+
+ peer.on("error",error=>{
+  console.error("Peer error:",error);
+  $("connection").textContent="Помилка сервера: "+(error.type||error.message||error);
+  if(error.type==="unavailable-id"){
+   toast("Код кімнати зайнятий. Створи нову кімнату.");
+  }
+  if(error.type==="network"||error.type==="server-error"){
+   toast("Проблема з сервером з'єднання. Спробуй створити кімнату ще раз.");
+  }
+ });
+
  setupPeerEvents();
 };
 
 /* ЛІЗА ПІДКЛЮЧАЄТЬСЯ БЕЗ ZIP */
 $("join").onclick=()=>{
  room=$("codeInput").value.trim();
- if(!/^\d{6}$/.test(room)){toast("Введи шестизначний код кімнати");return}
+
+ if(!/^\d{6}$/.test(room)){
+  toast("Введи шестизначний код кімнати");
+  return;
+ }
+
+ if(peer){try{peer.destroy()}catch(e){}}
+ peer=null;conn=null;connected=false;
  host=false;mode="room";remoteFiles=[];
+
  $("waitingTitle").textContent="Підключаємося до кімнати...";
  $("waitingCode").textContent=room;
  $("connection").textContent="З'єднуємося з господарем кімнати...";
  $("transferStatus").textContent="Архів вибирати не потрібно ❤️";
+ $("start").disabled=true;
+ $("copy").disabled=true;
  show("waiting");
- peer=new Peer();
+
+ peer=new Peer(undefined,PEER_CONFIG);
+
  peer.on("open",()=>{
-  const connection=peer.connect("vichnist-"+room,{reliable:true});
+  const connection=peer.connect("vichnist-"+room,{
+   reliable:true,
+   serialization:"binary-utf8"
+  });
+
   attach(connection);
+
+  const connectTimeout=setTimeout(()=>{
+   if(!connection.open){
+    $("connection").textContent="Не вдалося підключитися. Перевір код і спробуй ще раз.";
+    toast("Кімната не відповідає. Перевір, чи господар не закрив сайт.");
+   }
+  },18000);
+
+  connection.on("open",()=>clearTimeout(connectTimeout));
+  connection.on("error",()=>clearTimeout(connectTimeout));
  });
- peer.on("error",error=>{$("connection").textContent="Помилка сервера: "+error.type});
+
+ peer.on("error",error=>{
+  console.error("Guest Peer error:",error);
+  $("connection").textContent="Помилка сервера: "+(error.type||error.message||error);
+
+  if(error.type==="peer-unavailable"){
+   toast("Такої кімнати немає або господар не в мережі.");
+  }else{
+   toast("Не вдалося підключитися. Перевір інтернет.");
+  }
+ });
+
  setupPeerEvents();
 };
+
 $("copy").onclick=async()=>{
- try{await navigator.clipboard.writeText(room);toast("Код скопійовано ❤️")}
- catch(e){toast("Код кімнати: "+room)}
+ try{
+  await navigator.clipboard.writeText(room);
+  toast("Код скопійовано ❤️");
+ }catch(e){
+  toast("Код кімнати: "+room);
+ }
 };
+
 $("start").onclick=()=>{
  if(!host||!connected||!files.length)return;
- send({type:"greeting"});showGreeting();
+ send({type:"greeting"});
+ showGreeting();
 };
 
 /* ПАУЗА / ПРОДОВЖИТИ */
 function pausePlayback(sendOther=true){
- if(paused)return;paused=true;
- if($("video").style.display==="block")$("video").pause();
- else{clearTimeout(timer);remaining=Math.max(100,remaining-(Date.now()-photoStarted))}
+ if(paused)return;
+ paused=true;
+
+ if($("video").style.display==="block"){
+  $("video").pause();
+ }else{
+  clearTimeout(timer);
+  remaining=Math.max(100,remaining-(Date.now()-photoStarted));
+ }
+
  $("pause").textContent="▶ ПРОДОВЖИТИ";
  if(sendOther&&host)send({type:"pause"});
 }
+
 function resumePlayback(sendOther=true){
- if(!paused)return;paused=false;$("pause").textContent="Ⅱ ПАУЗА";
- if($("video").style.display==="block")$("video").play().catch(()=>{});
- else if(host){
-  startPhotoTimer();const token=playbackToken;
+ if(!paused)return;
+ paused=false;
+ $("pause").textContent="Ⅱ ПАУЗА";
+
+ if($("video").style.display==="block"){
+  $("video").play().catch(()=>{});
+ }else if(host){
+  startPhotoTimer();
+  const token=playbackToken;
   const update=()=>{
    if(token!==playbackToken||paused)return;
    const elapsed=Date.now()-photoStarted;
    $("barFill").style.width=Math.min(100,elapsed/remaining*100)+"%";
    if(elapsed<remaining)requestAnimationFrame(update);
-  };requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
  }
+
  if(sendOther&&host)send({type:"resume"});
 }
+
 $("pause").onclick=()=>paused?resumePlayback(true):pausePlayback(true);
+
 $("next").onclick=()=>{
- if(!host){toast("Наступний спогад перемикає господар кімнати ❤️");return}
+ if(!host){
+  toast("Наступний спогад перемикає господар кімнати ❤️");
+  return;
+ }
+
  if(mode==="room")send({type:"next",index:currentIndex+1});
  playFileAt(currentIndex+1);
 };
 
 /* МІКРОФОН */
-async function startCall(){
- if(!peer||!conn?.open||!localStream||outgoingCall)return;
- try{
-  const call=peer.call(conn.peer,localStream);if(!call)return;
-  outgoingCall=call;registerCall(call);
-  call.on("close",()=>{if(outgoingCall===call)outgoingCall=null});
-  call.on("error",e=>{if(outgoingCall===call)outgoingCall=null;console.error(e)});
- }catch(e){outgoingCall=null;console.error(e);toast("Не вдалося підключити мікрофон")}
-}
 async function enableMicrophone(){
- if(!navigator.mediaDevices?.getUserMedia)throw new Error("Відкрий сайт через HTTPS.");
- if(!localStream)localStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
+ if(!navigator.mediaDevices?.getUserMedia){
+  throw new Error("Відкрий сайт через HTTPS.");
+ }
+
+ if(!localStream){
+  localStream=await navigator.mediaDevices.getUserMedia({
+   audio:{
+    echoCancellation:true,
+    noiseSuppression:true,
+    autoGainControl:true
+   },
+   video:false
+  });
+ }
+
  localStream.getAudioTracks().forEach(t=>t.enabled=true);
- if(mode==="room"&&connected)await startCall();
+
+ if(mode==="room"&&connected)startCall();
  $("mic").textContent="🎙 МІКРОФОН УВІМКНЕНО";
 }
+
 function disableMicrophone(){
  if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=false);
  $("mic").textContent="🔇 МІКРОФОН ВИМКНЕНО";
 }
+
 $("mic").onclick=async()=>{
  try{
   const track=localStream?.getAudioTracks()?.[0];
-  if(track&&track.enabled){disableMicrophone();toast("Мікрофон вимкнено")}
-  else{await enableMicrophone();toast("Мікрофон увімкнено ❤️")}
- }catch(e){toast("Мікрофон: "+e.message)}
+
+  if(track&&track.enabled){
+   disableMicrophone();
+   toast("Мікрофон вимкнено");
+  }else{
+   await enableMicrophone();
+   toast("Мікрофон увімкнено ❤️");
+  }
+ }catch(e){
+  toast("Мікрофон: "+e.message);
+ }
 };
 
 /* ВИХІД */
-$("exit").onclick=()=>{stopMedia();show("home")};
+$("exit").onclick=()=>{
+ stopMedia();
+ show("home");
+};
+
 $("back").onclick=()=>{
  if(peer){try{peer.destroy()}catch(e){}}
- peer=null;conn=null;connected=false;outgoingCall=null;activeCalls.clear();
- transferBusy=false;incomingTransfer=null;show("home");
+ peer=null;conn=null;connected=false;outgoingCall=null;
+ activeCalls.clear();
+ incomingTransfer=null;
+ transferWaiters.forEach(fn=>fn());
+ transferWaiters.clear();
+ transferQueue=Promise.resolve();
+ show("home");
 };
+
 $("again").onclick=()=>{
  currentIndex=0;
- if(mode==="solo")showGreeting();
- else if(host&&connected){send({type:"greeting"});showGreeting()}
- else show("home");
+ if(mode==="solo"){
+  showGreeting();
+ }else if(host&&connected){
+  send({type:"greeting"});
+  showGreeting();
+ }else{
+  show("home");
+ }
 };
-$("homeAgain").onclick=()=>{stopMedia();show("home")};
+
+$("homeAgain").onclick=()=>{
+ stopMedia();
+ show("home");
+};
+
 window.addEventListener("beforeunload",()=>{
- stopMedia();if(zipReader){try{zipReader.close()}catch(e){}}
+ stopMedia();
+ if(zipReader){try{zipReader.close()}catch(e){}}
  if(localStream)localStream.getTracks().forEach(t=>t.stop());
  if(peer){try{peer.destroy()}catch(e){}}
 });
