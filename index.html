@@ -3,46 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#120b18">
+<meta name="theme-color" content="#241522">
 <title>Наша маленька вічність ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 20% 10%,#63344f,transparent 45%),radial-gradient(ellipse at 90% 90%,#482947,transparent 45%),#120b18;color:#fff;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+:root{--pink:#f2b5d1;--rose:#d982ad;--cream:#fff0f5;--text:#fce8f1}
+body{
+ margin:0;color:var(--text);
+ background:
+ radial-gradient(ellipse at 15% 8%,#89516d 0,transparent 43%),
+ radial-gradient(ellipse at 90% 85%,#68405e 0,transparent 45%),
+ linear-gradient(145deg,#241522,#160f1b 70%);
+ font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ min-height:100vh
+}
 button,input{font:inherit}
-button{border:0;border-radius:15px;padding:15px;background:linear-gradient(135deg,#e99fc5,#a94e85);color:white;font-weight:800}
+button{
+ border:1px solid #ffffff35;border-radius:18px;padding:15px;
+ background:linear-gradient(135deg,#f3bdd5,#c875a1);
+ color:#51283f;font-weight:850;
+ box-shadow:0 7px 22px #c875a12b;
+ transition:transform .2s,filter .2s
+}
+button:active{transform:scale(.97);filter:brightness(1.08)}
 button:disabled{opacity:.4}
-input{width:100%;padding:15px;border-radius:13px;border:1px solid #ffffff40;background:#ffffff12;color:white;text-align:center;font-size:20px}
-input::placeholder{color:#cbb0c1;font-size:14px}
-.screen{display:none;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+input{
+ width:100%;padding:15px;border-radius:15px;
+ border:1px solid #f6c8df55;background:#ffffff12;
+ color:white;text-align:center;font-size:20px;
+ outline:none
+}
+input:focus{border-color:#f4b9d5;box-shadow:0 0 0 3px #f4b9d522}
+input::placeholder{color:#d8b9ca;font-size:14px}
+.screen{
+ display:none;min-height:100vh;align-items:center;
+ justify-content:center;padding:20px
+}
 .screen.active{display:flex}
-.panel{width:min(100%,450px);padding:27px 21px;border:1px solid #ffffff25;border-radius:27px;background:#ffffff0c;text-align:center;box-shadow:0 20px 60px #0005}
-h1{font-size:35px;color:#ffd8e9;line-height:1.15}
-h2{color:#ffd8e9}
-p{color:#dfc5d5;line-height:1.55}
-.stack{display:grid;gap:12px;margin-top:20px}
-.secondary{background:#ffffff20}
-.small{font-size:12px;color:#bda7b8}
-#status,#connection{font-size:13px;color:#f3c6dd;margin-top:14px}
-#viewer{display:none;position:fixed;inset:0;background:#09070b;align-items:center;justify-content:center}
+.panel{
+ width:min(100%,450px);padding:29px 22px;
+ border:1px solid #f9d9e733;border-radius:30px;
+ background:linear-gradient(145deg,#ffffff17,#ffffff08);
+ text-align:center;box-shadow:0 24px 70px #0005;
+ backdrop-filter:blur(18px)
+}
+h1{font-size:34px;color:#ffe0ed;line-height:1.16;text-shadow:0 3px 25px #f0a9ca44}
+h2{color:#ffe0ed}
+p{color:#e7cad8;line-height:1.6}
+.stack{display:grid;gap:12px;margin-top:22px}
+.secondary{background:#ffffff17;color:#ffe6f0}
+.small{font-size:12px;color:#d2b4c5;line-height:1.5}
+#status,#connection{font-size:13px;color:#f6c8dd;margin-top:15px;line-height:1.5}
+#roomCode{font-size:48px;letter-spacing:8px;color:#ffe0ed;font-weight:900;text-shadow:0 0 25px #f2a9ca66}
+#viewer{
+ display:none;position:fixed;inset:0;
+ background:radial-gradient(ellipse at center,#21131e,#080609 75%);
+ align-items:center;justify-content:center
+}
 #viewer.active{display:flex}
 #photo,#video{width:100%;height:100%;object-fit:contain}
+#photo{opacity:0;transition:opacity .5s}
+#photo.visible{opacity:1}
 #video{display:none}
-#top{position:absolute;top:calc(15px + env(safe-area-inset-top));left:15px;right:15px;display:flex;justify-content:space-between;z-index:3}
-.pill{background:#0009;border-radius:20px;padding:9px 13px;font-size:12px}
-#progress{position:absolute;top:0;left:0;width:100%;height:4px;background:#ffffff30;z-index:4}
-#progress span{display:block;width:0;height:100%;background:#f1a5cd}
-#caption{position:absolute;bottom:calc(90px + env(safe-area-inset-bottom));left:15px;right:15px;text-align:center;color:#ffe3f0;text-shadow:0 2px 8px #000}
-#controls{position:absolute;bottom:calc(18px + env(safe-area-inset-bottom));left:8px;right:8px;display:flex;justify-content:center;gap:8px;z-index:3}
-#controls button{padding:12px;font-size:12px}
-#remoteBox{display:none;position:fixed;right:10px;top:65px;width:100px;height:135px;border:2px solid #e99fc5;border-radius:15px;overflow:hidden;z-index:5}
+#top{
+ position:absolute;top:calc(15px + env(safe-area-inset-top));
+ left:15px;right:15px;display:flex;
+ justify-content:space-between;z-index:3
+}
+.pill{
+ background:#21121dcc;border:1px solid #f4c5dc44;
+ border-radius:30px;padding:10px 14px;font-size:12px;
+ backdrop-filter:blur(12px);color:#ffe6f0
+}
+#progress{
+ position:absolute;top:0;left:0;width:100%;
+ height:4px;background:#ffffff25;z-index:4
+}
+#progress span{
+ display:block;width:0;height:100%;
+ background:linear-gradient(90deg,#f4bfd8,#fff0f5);
+ box-shadow:0 0 12px #f4bfd8
+}
+#caption{
+ position:absolute;bottom:calc(91px + env(safe-area-inset-bottom));
+ left:15px;right:15px;text-align:center;
+ color:#ffe7f0;text-shadow:0 2px 12px #000;
+ font-size:15px
+}
+#controls{
+ position:absolute;bottom:calc(17px + env(safe-area-inset-bottom));
+ left:8px;right:8px;display:flex;
+ justify-content:center;gap:8px;z-index:3
+}
+#controls button{
+ padding:12px 15px;font-size:11px;
+ border-radius:22px;background:#4b2c42e8;
+ color:#ffe9f2;border:1px solid #f6c7df55;
+ backdrop-filter:blur(12px)
+}
+#remoteBox{
+ display:none;position:fixed;right:10px;
+ top:calc(65px + env(safe-area-inset-top));
+ width:100px;height:135px;border:2px solid #e99fc5;
+ border-radius:18px;overflow:hidden;z-index:5
+}
 #remoteBox video{width:100%;height:100%;object-fit:cover}
+#remoteAudio{display:none}
+.heart{font-size:45px;filter:drop-shadow(0 0 15px #f3a9cc)}
+#loadingText{font-size:14px}
 </style>
 </head>
 <body>
 
 <section class="screen active" id="home">
  <div class="panel">
-  <div style="font-size:45px">❤️</div>
+  <div class="heart">❤️</div>
   <h1>НАША МАЛЕНЬКА ВІЧНІСТЬ</h1>
   <p>Лише ти і я. Наші спогади. Наша історія.</p>
   <div class="stack">
@@ -59,10 +134,10 @@ p{color:#dfc5d5;line-height:1.55}
 
 <section class="screen" id="waiting">
  <div class="panel">
-  <div style="font-size:42px">💗</div>
+  <div class="heart">💗</div>
   <h2>Наша кімната</h2>
   <p>Код для Лізи:</p>
-  <div id="roomCode" style="font-size:48px;letter-spacing:8px;color:#ffd6e8;font-weight:900">------</div>
+  <div id="roomCode">------</div>
   <div class="stack">
    <button id="copy">СКОПІЮВАТИ КОД</button>
    <button id="start" class="secondary">ПОЧАТИ ПЕРЕГЛЯД ❤️</button>
@@ -73,6 +148,7 @@ p{color:#dfc5d5;line-height:1.55}
 
 <section class="screen" id="loading">
  <div class="panel">
+  <div class="heart">💗</div>
   <h2>Готуємо наші спогади ❤️</h2>
   <p id="loadingText">Читаємо архів...</p>
  </div>
@@ -84,7 +160,7 @@ p{color:#dfc5d5;line-height:1.55}
   <div class="pill">❤️ НАША ІСТОРІЯ</div>
   <div class="pill" id="counter">0 / 0</div>
  </div>
- <img id="photo" alt="">
+ <img id="photo" alt="Наш спогад">
  <video id="video" playsinline controls></video>
  <div id="caption">Кожен спогад — частинка нас ❤️</div>
  <div id="controls">
@@ -105,26 +181,33 @@ const $=id=>document.getElementById(id);
 
 let zipFile=null,zipReader=null,files=[];
 let peer=null,conn=null,room="",host=false;
-let connected=false,started=false,paused=false;
+let connected=false,paused=false;
 let current=0,timer=null,objectURL=null;
 let localStream=null,activeCalls=[];
-let generation=0,gifStart=0,gifLength=3000;
+let generation=0,gifStart=0,gifLength=4000;
+let heicConverter=null;
+let loadingPromise=null;
+let skipPending=new Set();
 
 function screen(id){
  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
  $("viewer").classList.remove("active");
  if(id)$(id).classList.add("active");
 }
-
 function message(t){$("status").textContent=t}
 function send(data){
  if(conn&&conn.open)conn.send(data);
 }
-function isImage(n){return /\.(jpg|jpeg|png|webp|gif)$/i.test(n)}
+function isImage(n){return /\.(jpg|jpeg|png|webp|gif|avif|bmp|heic|heif)$/i.test(n)}
 function isVideo(n){return /\.(mp4|m4v|webm|mov)$/i.test(n)}
 function mime(n){
  const ext=n.split(".").pop().toLowerCase();
- return ({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",gif:"image/gif",mp4:"video/mp4",m4v:"video/mp4",webm:"video/webm",mov:"video/quicktime"})[ext]||"application/octet-stream";
+ return ({
+  jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",
+  webp:"image/webp",gif:"image/gif",avif:"image/avif",
+  bmp:"image/bmp",mp4:"video/mp4",m4v:"video/mp4",
+  webm:"video/webm",mov:"video/quicktime"
+ })[ext]||"application/octet-stream";
 }
 
 $("choose").onclick=()=>$("zip").click();
@@ -133,31 +216,58 @@ $("zip").onchange=()=>{
  const f=$("zip").files[0];
  if(!f)return;
  zipFile=f;
+ files=[];
  $("zipStatus").textContent="Вибрано: "+f.name+" · "+(f.size/1024/1024).toFixed(1)+" МБ ❤️";
+ message("");
 };
 
 async function loadZip(){
- if(!zipFile){
-  alert("Спочатку вибери memories.zip.");
-  return false;
+ if(loadingPromise)return loadingPromise;
+ loadingPromise=(async()=>{
+  if(!zipFile)throw new Error("Спочатку вибери memories.zip.");
+  screen("loading");
+  $("loadingText").textContent="Відкриваємо архів...";
+  try{
+   if(zipReader){
+    try{await zipReader.close()}catch(e){}
+   }
+   zipReader=new ZipReader(new BlobReader(zipFile));
+   const entries=await zipReader.getEntries();
+   files=entries
+    .filter(e=>!e.directory&&(isImage(e.filename)||isVideo(e.filename)))
+    .sort((a,b)=>a.filename.localeCompare(b.filename,undefined,{numeric:true,sensitivity:"base"}));
+   if(!files.length)throw new Error("У ZIP немає фотографій або відео.");
+   $("loadingText").textContent="Знайдено "+files.length+" спогадів ❤️";
+   return true;
+  }catch(e){
+   console.error(e);
+   files=[];
+   $("loadingText").textContent="Не вдалося прочитати архів: "+e.message;
+   throw e;
+  }finally{
+   loadingPromise=null;
+  }
+ })();
+ return loadingPromise;
+}
+
+async function getEntryBlob(entry){
+ let blob=await entry.getData(new BlobWriter(mime(entry.filename)));
+ const ext=entry.filename.split(".").pop().toLowerCase();
+
+ if(ext==="heic"||ext==="heif"){
+  if(!heicConverter){
+   const mod=await import("https://esm.sh/heic2any@0.0.4");
+   heicConverter=mod.default;
+  }
+  const converted=await heicConverter({
+   blob,
+   toType:"image/jpeg",
+   quality:0.88
+  });
+  blob=Array.isArray(converted)?converted[0]:converted;
  }
- screen("loading");
- $("loadingText").textContent="Відкриваємо архів...";
- try{
-  if(zipReader)try{await zipReader.close()}catch(e){}
-  zipReader=new ZipReader(new BlobReader(zipFile));
-  const entries=await zipReader.getEntries();
-  files=entries
-   .filter(e=>!e.directory&&(isImage(e.filename)||isVideo(e.filename)))
-   .sort((a,b)=>a.filename.localeCompare(b.filename,undefined,{numeric:true}));
-  if(!files.length)throw new Error("У ZIP немає фотографій або відео.");
-  $("loadingText").textContent="Знайдено "+files.length+" спогадів ❤️";
-  return true;
- }catch(e){
-  $("loadingText").textContent="Помилка: "+e.message;
-  console.error(e);
-  return false;
- }
+ return blob;
 }
 
 function randomRoom(){
@@ -178,6 +288,7 @@ function setupCalls(){
     $("remoteBox").style.display="block";
    }
   });
+  call.on("error",e=>console.error("Помилка дзвінка:",e));
  });
 }
 
@@ -190,16 +301,33 @@ function connect(c){
  });
  c.on("data",data=>{
   if(!data||!data.type)return;
+
   if(data.type==="hello"){
    connected=true;
    $("connection").textContent="❤️ Ви з Лізою з'єднані!";
   }
-  if(data.type==="show"&&!host)play(data.index,true);
+
+  if(data.type==="show"&&!host){
+   paused=false;
+   $("pause").textContent="ПАУЗА";
+   play(data.index,true);
+  }
+
   if(data.type==="pause"&&!host)pauseLocal();
   if(data.type==="resume"&&!host)resumeLocal();
+
   if(data.type==="sync"&&!host&&$("video").style.display==="block"){
    if(Math.abs($("video").currentTime-data.time)>1){
     $("video").currentTime=data.time;
+   }
+  }
+
+  if(data.type==="bad"&&host){
+   const badIndex=Number(data.index);
+   if(badIndex===current&&!skipPending.has(badIndex)){
+    skipPending.add(badIndex);
+    console.warn("Файл не відкрився на другому пристрої:",files[badIndex]?.filename);
+    nextItem();
    }
   }
  });
@@ -210,32 +338,53 @@ function connect(c){
  c.on("error",e=>console.error(e));
 }
 
-$("create").onclick=()=>{
+$("create").onclick=async()=>{
  if(!zipFile){alert("Спочатку вибери ZIP-архів.");return;}
- host=true;
- room=randomRoom();
- peer=new Peer("vichnist-"+room);
- peer.on("open",()=>{
-  $("roomCode").textContent=room;
-  screen("waiting");
- });
- peer.on("connection",connect);
- peer.on("error",e=>message("Помилка з'єднання: "+e.type));
- setupCalls();
+ $("create").disabled=true;
+ try{
+  await loadZip();
+  host=true;
+  room=randomRoom();
+  peer=new Peer("vichnist-"+room);
+  peer.on("open",()=>{
+   $("roomCode").textContent=room;
+   screen("waiting");
+   $("connection").textContent="Архів готовий ❤️ Очікуємо на Лізу...";
+  });
+  peer.on("connection",connect);
+  peer.on("error",e=>message("Помилка з'єднання: "+e.type));
+  setupCalls();
+ }catch(e){
+  alert("Помилка архіву: "+e.message);
+  screen("home");
+ }finally{
+  $("create").disabled=false;
+ }
 };
 
-$("join").onclick=()=>{
+$("join").onclick=async()=>{
  if(!zipFile){alert("Спочатку вибери той самий ZIP-архів.");return;}
  room=$("roomInput").value.trim();
  if(!/^\d{6}$/.test(room)){message("Введи шестизначний код.");return;}
- host=false;
- peer=new Peer();
- peer.on("open",()=>{
-  connect(peer.connect("vichnist-"+room,{reliable:true}));
-  screen("waiting");
- });
- peer.on("error",e=>message("Не вдалося підключитися: "+e.type));
- setupCalls();
+ $("join").disabled=true;
+ try{
+  // ВАЖЛИВО: гість теж завантажує свій список файлів.
+  await loadZip();
+  host=false;
+  peer=new Peer();
+  peer.on("open",()=>{
+   connect(peer.connect("vichnist-"+room,{reliable:true}));
+   screen("waiting");
+   $("connection").textContent="Підключаємося до кімнати...";
+  });
+  peer.on("error",e=>message("Не вдалося підключитися: "+e.type));
+  setupCalls();
+ }catch(e){
+  alert("Помилка архіву: "+e.message);
+  screen("home");
+ }finally{
+  $("join").disabled=false;
+ }
 };
 
 $("copy").onclick=async()=>{
@@ -247,11 +396,13 @@ $("copy").onclick=async()=>{
  }
 };
 
-$("start").onclick=async()=>{
+$("start").onclick=()=>{
  if(!host)return;
- const ok=await loadZip();
- if(!ok)return;
- started=true;
+ if(!files.length){
+  alert("Спочатку потрібно завантажити архів.");
+  return;
+ }
+ paused=false;
  play(0);
 };
 
@@ -259,6 +410,10 @@ function clearMedia(){
  clearTimeout(timer);
  generation++;
  $("video").pause();
+ $("video").removeAttribute("src");
+ $("video").load();
+ $("photo").removeAttribute("src");
+ $("photo").classList.remove("visible");
  if(objectURL){
   URL.revokeObjectURL(objectURL);
   objectURL=null;
@@ -277,9 +432,10 @@ async function play(index,remote=false){
  $("photo").style.display="none";
  $("video").style.display="none";
  $("progressFill").style.width="0%";
+ $("caption").textContent="Кожен спогад — частинка нас ❤️";
 
  try{
-  const blob=await entry.getData(new BlobWriter(mime(entry.filename)));
+  const blob=await getEntryBlob(entry);
   if(thisGeneration!==generation)return;
   objectURL=URL.createObjectURL(blob);
 
@@ -287,9 +443,13 @@ async function play(index,remote=false){
 
   if(isVideo(entry.filename)){
    const v=$("video");
+   v.dataset.synced="";
    v.src=objectURL;
    v.style.display="block";
    v.onended=()=>{if(host)nextItem()};
+   v.onerror=()=>{
+    if(thisGeneration===generation)handleBadFile(thisGeneration);
+   };
    v.ontimeupdate=()=>{
     if(v.duration){
      $("progressFill").style.width=(v.currentTime/v.duration*100)+"%";
@@ -302,17 +462,41 @@ async function play(index,remote=false){
      }
     }
    };
-   v.play().catch(()=>{$("caption").textContent="Натисни ▶ для відтворення відео ❤️"});
+   v.play().catch(()=>{
+    $("caption").textContent="Натисни ▶, щоб переглянути відео ❤️";
+   });
   }else{
-   $("photo").src=objectURL;
-   $("photo").style.display="block";
-   gifLength=entry.filename.toLowerCase().endsWith(".gif")?8000:3000;
+   const photo=$("photo");
+   photo.style.display="block";
+   photo.onload=()=>{
+    if(thisGeneration===generation)photo.classList.add("visible");
+   };
+   photo.onerror=()=>{
+    if(thisGeneration===generation)handleBadFile(thisGeneration);
+   };
+   photo.src=objectURL;
+
+   if(entry.filename.toLowerCase().endsWith(".gif")){
+    gifLength=7000;
+   }else{
+    gifLength=4500;
+   }
    gifStart=Date.now();
    runImageProgress(thisGeneration);
   }
  }catch(e){
   console.error("Помилка файлу:",entry.filename,e);
-  if(host)nextItem();
+  handleBadFile(thisGeneration);
+ }
+}
+
+function handleBadFile(gen){
+ if(gen!==generation)return;
+ if(host){
+  nextItem();
+ }else{
+  send({type:"bad",index:current});
+  $("caption").textContent="Завантажуємо наступний спогад... ❤️";
  }
 }
 
@@ -328,8 +512,9 @@ function runImageProgress(gen){
 }
 
 function nextItem(){
- if(!host)return;
+ if(!host||!files.length)return;
  const next=(current+1)%files.length;
+ skipPending.clear();
  send({type:"show",index:next});
  play(next,true);
 }
@@ -347,7 +532,7 @@ function resumeLocal(){
  if($("video").style.display==="block"){
   $("video").play().catch(()=>{});
  }else{
-  gifStart=Date.now()-parseFloat($("progressFill").style.width||"0")*gifLength/100;
+  gifStart=Date.now()-(parseFloat($("progressFill").style.width||"0")*gifLength/100);
   runImageProgress(generation);
  }
 }
@@ -366,7 +551,9 @@ $("next").onclick=()=>{if(host)nextItem()};
 
 $("mic").onclick=async()=>{
  try{
-  if(!navigator.mediaDevices?.getUserMedia)throw new Error("Мікрофон недоступний у цьому браузері.");
+  if(!navigator.mediaDevices?.getUserMedia){
+   throw new Error("Мікрофон недоступний у цьому браузері.");
+  }
   if(!localStream){
    localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
    if(peer&&conn&&conn.open){
@@ -392,6 +579,8 @@ window.addEventListener("beforeunload",()=>{
  clearMedia();
  if(zipReader)zipReader.close();
  if(localStream)localStream.getTracks().forEach(t=>t.stop());
+ activeCalls.forEach(c=>{try{c.close()}catch(e){}});
+ if(peer)peer.destroy();
 });
 </script>
 </body>
