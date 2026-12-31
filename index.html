@@ -122,7 +122,7 @@ p{color:#f4d4e7;line-height:1.6}
 <div id="viewer">
  <div id="bar"><span id="barFill"></span></div><div id="counter"></div>
  <img id="photo" alt="Наш спогад">
- <video id="video" playsinline controls preload="metadata"></video>
+ <video id="video" playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture></video>
  <div id="shade"></div><div id="kissLayer"></div>
  <div id="caption">Кожен спогад — частинка нашої історії ❤️</div>
  <div id="controls">
@@ -297,7 +297,7 @@ function playCurrent(){
   v.defaultMuted=false;
   v.volume=1;
   v.playsInline=true;
-  v.controls=true;
+  v.controls=false;
   v.src=item.url;
   v.onended=()=>{if(!paused)nextMemory()};
   v.onerror=()=>{
@@ -350,7 +350,7 @@ $("pause").onclick=()=>{
   paused=false;
   $("pause").textContent="Ⅱ ПАУЗА";
   if(v.style.display==="block"){
-   v.play().catch(()=>toast("Натисни Play на відео."));
+   v.play().catch(()=>toast("Не вдалося продовжити відео."));
   }else{
    startPhotoTimer();
   }
